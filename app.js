@@ -68,6 +68,8 @@ function evaluarCientifica(exprRaw) {
     // Factorial: 5! -> factorial(5)
     expr = expr.replace(/(\d+)!/g, "factorial($1)");
     expr = expr.replace(/(\([^()]+\))!/g, "factorial$1");
+    // Porcentaje cuando '%' va al final o antes de operador/paréntesis; módulo cuando va entre dos números
+    expr = expr.replace(/(\d+(?:\.\d+)?|\))%(?!\s*(?:\d|\.|\(|[A-Za-z_]))/g, "($1/100)");
     // Multiplicación implícita
     expr = expr.replace(/(\d)(\(|Math\.PI|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
     expr = expr.replace(/(\))(\d|\()/g, "$1*$2");
@@ -114,7 +116,13 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
       const match = tokens.find(t => expresion.endsWith(t));
       expresion = match ? expresion.slice(0, -match.length) : expresion.slice(0, -1);
     } else if (val === "=") {
-      expresion = evaluarCientifica(expresion);
+      const origSci = expresion.trim();
+      const resSci = evaluarCientifica(expresion);
+      if (origSci) {
+        const valReusar = (!resSci.startsWith("Error") && !resSci.includes("∠")) ? resSci : origSci;
+        agregarHistorial("sci", `${origSci} = ${resSci}`, valReusar);
+      }
+      expresion = resSci;
       esResultado = !expresion.startsWith("Error");
     } else if (esResultado && expresion) {
       if (envolventes.has(val)) {
@@ -255,6 +263,7 @@ function evaluarBooleana() {
     }
 
     eqBox.innerHTML = `<div><strong>Ecuación Reducida:</strong> ${reducida}</div><div><strong>Equiv. De Morgan:</strong> ${demorgan}</div>`;
+    if (!window._skipBoolHist) agregarHistorial("bool", `${raw} => ${reducida}`, raw);
     tablaVer.textContent = filas.join("\n");
   } catch (err) {
     salidaBool.textContent = "SALIDA: ERROR DE SINTAXIS";
@@ -328,22 +337,42 @@ document.getElementById("btn-eval-bool").addEventListener("click", evaluarBoolea
   document.getElementById(id).addEventListener("change", evaluarBooleana);
 });
 
-// ================= 3. BASES Y BITS =================
+// ================= 3. BASES Y BITS (DINÁMICO + CORRIMIENTO) =================
 let base1 = 10, base2 = 10, opBase = "+";
+
+function convertirCampoAlCambiarBase(inputId, viejaBase, nuevaBase) {
+  const el = document.getElementById(inputId);
+  const txt = el.value.trim();
+  if (!txt) return;
+  const num = parseInt(txt, viejaBase);
+  if (!Number.isNaN(num)) {
+    el.value = num.toString(nuevaBase).toUpperCase();
+  }
+}
 
 document.querySelectorAll("#base1-radios .rad-btn").forEach(b => {
   b.addEventListener("click", () => {
+    const nueva = Number(b.dataset.base);
+    if (nueva !== base1) {
+      convertirCampoAlCambiarBase("base-val1", base1, nueva);
+      base1 = nueva;
+    }
     document.querySelectorAll("#base1-radios .rad-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
-    base1 = Number(b.dataset.base);
+    calcularBases(true);
   });
 });
 
 document.querySelectorAll("#base2-radios .rad-btn").forEach(b => {
   b.addEventListener("click", () => {
+    const nueva = Number(b.dataset.base);
+    if (nueva !== base2) {
+      convertirCampoAlCambiarBase("base-val2", base2, nueva);
+      base2 = nueva;
+    }
     document.querySelectorAll("#base2-radios .rad-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
-    base2 = Number(b.dataset.base);
+    calcularBases(true);
   });
 });
 
@@ -352,10 +381,16 @@ document.querySelectorAll("#base-ops .op-b-btn").forEach(b => {
     document.querySelectorAll("#base-ops .op-b-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
     opBase = b.dataset.op;
+    if (opBase === "<<" || opBase === ">>") {
+      if (!document.getElementById("base-val2").value.trim()) {
+        document.getElementById("base-val2").value = "1";
+      }
+      calcularBases(false);
+    }
   });
 });
 
-function calcularBases() {
+function calcularBases(omitirHist = false) {
   const v1 = document.getElementById("base-val1").value.trim();
   const v2 = document.getElementById("base-val2").value.trim() || "0";
   if (!v1) return;
@@ -387,6 +422,10 @@ function calcularBases() {
   document.getElementById("res-bin").textContent = "0b" + res.toString(2);
   document.getElementById("res-hex").textContent = "0x" + res.toString(16).toUpperCase();
   document.getElementById("res-oct").textContent = "0o" + res.toString(8);
+  if (!omitirHist) {
+    const noms = {10: "DEC", 2: "BIN", 16: "HEX", 8: "OCT"};
+    agregarHistorial("base", `${v1}(${noms[base1]}) ${opBase} ${v2}(${noms[base2]}) = DEC ${res.toString(10)} | HEX ${res.toString(16).toUpperCase()}`, {v1, base1, opBase, v2, base2});
+  }
 }
 
 document.getElementById("btn-bases-calc").addEventListener("click", calcularBases);
@@ -422,3 +461,70 @@ document.getElementById("demo-hex").addEventListener("click", () => {
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
+
+
+// ================= GESTOR DE HISTORIAL DESPLEGABLE (SCI / BOOL / BASE) =================
+const historiales = { sci: [], bool: [], base: [] };
+
+function refrescarHistorialUI(tipo) {
+  const lista = document.getElementById(`hist-list-${tipo}`);
+  const btn = document.querySelector(`.btn-hist-toggle[data-hist="${tipo}"]`);
+  const drawer = document.getElementById(`hist-drawer-${tipo}`);
+  if (!lista || !btn || !drawer) return;
+
+  lista.innerHTML = "";
+  historiales[tipo].forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item.label;
+    li.addEventListener("click", () => {
+      if (tipo === "sci") {
+        expresion = item.payload;
+        esResultado = false;
+        pantalla.value = expresion;
+      } else if (tipo === "bool") {
+        inputBool.value = item.payload;
+        window._skipBoolHist = true;
+        evaluarBooleana();
+        window._skipBoolHist = false;
+      } else if (tipo === "base") {
+        const p = item.payload;
+        base1 = p.base1; base2 = p.base2; opBase = p.opBase;
+        document.querySelectorAll("#base1-radios .rad-btn").forEach(x => x.classList.toggle("active", Number(x.dataset.base) === base1));
+        document.querySelectorAll("#base2-radios .rad-btn").forEach(x => x.classList.toggle("active", Number(x.dataset.base) === base2));
+        document.querySelectorAll("#base-ops .op-b-btn").forEach(x => x.classList.toggle("active", x.dataset.op === opBase));
+        document.getElementById("base-val1").value = p.v1;
+        document.getElementById("base-val2").value = p.v2;
+        calcularBases(true);
+      }
+      drawer.classList.add("hidden");
+      refrescarHistorialUI(tipo);
+    });
+    lista.appendChild(li);
+  });
+
+  const esEn = document.getElementById("btn-lang")?.textContent === "ES";
+  const tit = esEn ? "History" : "Historial";
+  const flecha = drawer.classList.contains("hidden") ? "▼" : "▲";
+  btn.textContent = `🕒 ${tit} (${historiales[tipo].length}) ${flecha}`;
+}
+
+function agregarHistorial(tipo, label, payload) {
+  historiales[tipo].unshift({ label, payload });
+  refrescarHistorialUI(tipo);
+}
+
+document.querySelectorAll(".btn-hist-toggle").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tipo = btn.dataset.hist;
+    document.getElementById(`hist-drawer-${tipo}`).classList.toggle("hidden");
+    refrescarHistorialUI(tipo);
+  });
+});
+
+document.querySelectorAll(".btn-hist-clear").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tipo = btn.dataset.hist;
+    historiales[tipo] = [];
+    refrescarHistorialUI(tipo);
+  });
+});
