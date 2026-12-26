@@ -1,4 +1,3 @@
-cd ~/calculadora_pwa && cat << 'EOF' > i18n.js
 let lang = "es";
 const txt = {
   es: {
