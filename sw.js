@@ -1,4 +1,4 @@
-const CACHE_NAME = "calc-ing-v3";
+const CACHE_NAME = "calc-ing-v4";
 const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./i18n.js", "./manifest.json"];
 
 self.addEventListener("install", e => {

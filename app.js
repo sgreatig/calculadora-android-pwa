@@ -64,7 +64,7 @@ function evaluarCientifica(exprRaw) {
       .replace(/√\(/g, "Math.sqrt(");
 
     // Raíz n-ésima: 4ˣ√16 -> raizN(4, 16)
-    expr = expr.replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*(\([^()]+\)|-?\d+(?:\.\d+)?)/g, "raizN($1, $2)");
+    expr = expr.replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*\(([^()]+)\)/g, "raizN($1, $2)").replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*(-?\d+(?:\.\d+)?)/g, "raizN($1, $2)");
     // Factorial: 5! -> factorial(5)
     expr = expr.replace(/(\d+)!/g, "factorial($1)");
     expr = expr.replace(/(\([^()]+\))!/g, "factorial$1");
@@ -102,7 +102,7 @@ function evaluarCientifica(exprRaw) {
 }
 
 const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "log(", "ln(", "R→P("]);
-const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√", "%"]);
+const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√(", "ˣ√", "%"]);
 
 document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -114,7 +114,7 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
       esResultado = false;
     } else if (val === "DEL") {
       esResultado = false;
-      const tokens = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "R→P(", "sin(", "cos(", "tan(", "log(", "ln(", "√(", "∛(", "ˣ√", "×10^-", "*10^-"];
+      const tokens = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "R→P(", "sin(", "cos(", "tan(", "log(", "ln(", "√(", "∛(", "ˣ√(", "ˣ√", "×10^-", "*10^-"];
       const match = tokens.find(t => expresion.endsWith(t));
       expresion = match ? expresion.slice(0, -match.length) : expresion.slice(0, -1);
     } else if (val === "=") {
@@ -126,18 +126,13 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
       expresion = resSci;
       esResultado = !expresion.startsWith("Error");
     } else if (envolventes.has(val) && limpio && !limpio.startsWith("Error") && !/[+\-×÷^(,%]$/.test(limpio)) {
-      // Arropa tanto entrada directa (ej. 81 -> √(81)) como resultados previos
+      // Arropa visualmente el valor actual en pantalla y espera a que el usuario presione '='
       if (val === "R→P(" && !limpio.includes(",")) {
         expresion = `R→P(${limpio},`;
-        esResultado = false;
       } else {
-        const envuelta = `${val}${limpio})`;
-        const resFn = evaluarCientifica(envuelta);
-        const valReusar = (!resFn.startsWith("Error") && !resFn.includes("∠")) ? resFn : envuelta;
-        agregarHistorial("sci", `${envuelta} = ${resFn}`, valReusar);
-        expresion = resFn;
-        esResultado = !expresion.startsWith("Error");
+        expresion = `${val}${limpio})`;
       }
+      esResultado = false;
     } else if (esResultado && limpio) {
       if (val === "!") {
         expresion = /[+\-×÷^ ]/.test(limpio) ? `(${limpio})!` : `${limpio}!`;
