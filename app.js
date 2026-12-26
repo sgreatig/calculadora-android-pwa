@@ -101,7 +101,7 @@ function evaluarCientifica(exprRaw) {
   }
 }
 
-const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "log(", "ln(", "R→P("]);
+const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "√", "∛", "log(", "ln(", "R→P("]);
 const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√"]);
 
 document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
