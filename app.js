@@ -101,42 +101,54 @@ function evaluarCientifica(exprRaw) {
   }
 }
 
-const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "√", "∛", "log(", "ln(", "R→P("]);
-const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√"]);
+const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "log(", "ln(", "R→P("]);
+const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√", "%"]);
 
 document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
   btn.addEventListener("click", () => {
     const val = btn.dataset.val;
+    const limpio = expresion.trim();
+
     if (val === "C") {
       expresion = "";
       esResultado = false;
     } else if (val === "DEL") {
       esResultado = false;
-      const tokens = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "R→P(", "sin(", "cos(", "tan(", "log(", "ln(", "√(", "∛(", "ˣ√", "*10^-"];
+      const tokens = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "R→P(", "sin(", "cos(", "tan(", "log(", "ln(", "√(", "∛(", "ˣ√", "×10^-", "*10^-"];
       const match = tokens.find(t => expresion.endsWith(t));
       expresion = match ? expresion.slice(0, -match.length) : expresion.slice(0, -1);
     } else if (val === "=") {
-      const origSci = expresion.trim();
-      const resSci = evaluarCientifica(expresion);
-      if (origSci) {
-        const valReusar = (!resSci.startsWith("Error") && !resSci.includes("∠")) ? resSci : origSci;
-        agregarHistorial("sci", `${origSci} = ${resSci}`, valReusar);
+      const resSci = evaluarCientifica(limpio);
+      if (limpio) {
+        const valReusar = (!resSci.startsWith("Error") && !resSci.includes("∠")) ? resSci : limpio;
+        agregarHistorial("sci", `${limpio} = ${resSci}`, valReusar);
       }
       expresion = resSci;
       esResultado = !expresion.startsWith("Error");
-    } else if (esResultado && expresion) {
-      if (envolventes.has(val)) {
-        expresion = `${val}${expresion})`;
-      } else if (val === "!") {
-        expresion = /[+\-×÷^ ]/.test(expresion) ? `(${expresion})!` : `${expresion}!`;
-      } else if (opsCont.has(val) || val.startsWith("*10^")) {
-        expresion += val;
+    } else if (envolventes.has(val) && limpio && !limpio.startsWith("Error") && !/[+\-×÷^(,%]$/.test(limpio)) {
+      // Arropa tanto entrada directa (ej. 81 -> √(81)) como resultados previos
+      if (val === "R→P(" && !limpio.includes(",")) {
+        expresion = `R→P(${limpio},`;
+        esResultado = false;
+      } else {
+        const envuelta = `${val}${limpio})`;
+        const resFn = evaluarCientifica(envuelta);
+        const valReusar = (!resFn.startsWith("Error") && !resFn.includes("∠")) ? resFn : envuelta;
+        agregarHistorial("sci", `${envuelta} = ${resFn}`, valReusar);
+        expresion = resFn;
+        esResultado = !expresion.startsWith("Error");
+      }
+    } else if (esResultado && limpio) {
+      if (val === "!") {
+        expresion = /[+\-×÷^ ]/.test(limpio) ? `(${limpio})!` : `${limpio}!`;
+      } else if (opsCont.has(val) || val.startsWith("×10^") || val.startsWith("*10^")) {
+        expresion = limpio + val;
       } else {
         expresion = val;
       }
       esResultado = false;
     } else {
-      if (expresion.startsWith("Error")) expresion = "";
+      if (limpio.startsWith("Error")) expresion = "";
       esResultado = false;
       expresion += val;
     }
