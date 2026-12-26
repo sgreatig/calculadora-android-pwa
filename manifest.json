@@ -1,0 +1,24 @@
+{
+  "name": "Calculadora Ingeniería y Lógica Digital — S-GReat-InG",
+  "short_name": "Calc Ing & Lógica",
+  "description": "Calculadora científica con prefijos SI, fasores polares, álgebra booleana (Quine-McCluskey y De Morgan) y aritmética multibase.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#11111b",
+  "theme_color": "#1e1e2e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
