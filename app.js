@@ -61,10 +61,10 @@ function evaluarCientifica(exprRaw) {
       .replace(/tan⁻¹\(/g, "atan(")
       .replace(/R→P\(/g, "rectAPolar(")
       .replace(/∛\(/g, "cbrt(")
+      .replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*\(([^()]+)\)/g, "raizN($1, $2)")
+      .replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*(-?\d+(?:\.\d+)?)/g, "raizN($1, $2)")
       .replace(/√\(/g, "Math.sqrt(");
 
-    // Raíz n-ésima: 4ˣ√16 -> raizN(4, 16)
-    expr = expr.replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*\(([^()]+)\)/g, "raizN($1, $2)").replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*(-?\d+(?:\.\d+)?)/g, "raizN($1, $2)");
     // Factorial: 5! -> factorial(5)
     expr = expr.replace(/(\d+)!/g, "factorial($1)");
     expr = expr.replace(/(\([^()]+\))!/g, "factorial$1");
