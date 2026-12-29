@@ -62,13 +62,13 @@ function evaluarCientifica(exprRaw) {
   try {
     let expr = exprRaw.trim()
       .replace(/\bANS\b/g, `(${ultimoAns})`)
+      .replace(/eˣ\(/g, "Math.exp(")
+      .replace(/10ˣ\(/g, "pow10(")
       .replace(/\^/g, "**")
       .replace(/×/g, "*")
       .replace(/÷/g, "/")
       .replace(/π/g, "Math.PI")
       .replace(/\be\b/g, "Math.E")
-      .replace(/eˣ\(/g, "Math.exp(")
-      .replace(/10ˣ\(/g, "pow10(")
       .replace(/sin⁻¹\(/g, "asin(")
       .replace(/cos⁻¹\(/g, "acos(")
       .replace(/tan⁻¹\(/g, "atan(")
@@ -78,6 +78,17 @@ function evaluarCientifica(exprRaw) {
       .replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*\(([^()]+)\)/g, "raizN($1, $2)")
       .replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*(-?\d+(?:\.\d+)?)/g, "raizN($1, $2)")
       .replace(/√\(/g, "Math.sqrt(");
+
+    // Factorial: 5! -> factorial(5)
+    expr = expr.replace(/(\d+)!/g, "factorial($1)");
+    expr = expr.replace(/(\([^()]+\))!/g, "factorial$1");
+    // Porcentaje cuando '%' va al final o antes de operador/paréntesis; módulo cuando va entre dos números
+    expr = expr.replace(/(\d+(?:\.\d+)?|\))%(?!\s*(?:\d|\.|\(|[A-Za-z_]))/g, "($1/100)");
+    // Multiplicación implícita
+    expr = expr.replace(/(\d)(\(|Math\.PI|Math\.E|Math\.exp|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
+    expr = expr.replace(/(\))(\d|\(|Math\.PI|Math\.E|Math\.exp|pow10)/g, "$1*$2");
+    expr = expr.replace(/(Math\.PI|Math\.E)(\d|\(|Math\.PI|Math\.E|Math\.exp|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
+
 
     // Factorial: 5! -> factorial(5)
     expr = expr.replace(/(\d+)!/g, "factorial($1)");
