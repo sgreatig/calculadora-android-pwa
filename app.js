@@ -12,6 +12,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 let expresion = "";
 let esResultado = false;
 let modoRadianes = false;
+let ultimoAns = "0";
 
 const pantalla = document.getElementById("pantalla-cientifica");
 const btnModo = document.getElementById("btn-modo-angular");
@@ -48,18 +49,31 @@ function rectAPolar(x, y) {
   return `${Number(mag.toFixed(4))} ∠ ${ang}`;
 }
 
+function polarARect(r, ang) {
+  const rad = modoRadianes ? ang : ang * Math.PI / 180;
+  const x = Number((r * Math.cos(rad)).toFixed(4));
+  const y = Number((r * Math.sin(rad)).toFixed(4));
+  const signo = y < 0 ? "-" : "+";
+  return `${x} ${signo} j${Math.abs(y)}`;
+}
+
 function evaluarCientifica(exprRaw) {
   if (!exprRaw.trim()) return "0";
   try {
     let expr = exprRaw.trim()
+      .replace(/\bANS\b/g, `(${ultimoAns})`)
       .replace(/\^/g, "**")
       .replace(/×/g, "*")
       .replace(/÷/g, "/")
       .replace(/π/g, "Math.PI")
+      .replace(/\be\b/g, "Math.E")
+      .replace(/eˣ\(/g, "Math.exp(")
+      .replace(/10ˣ\(/g, "pow10(")
       .replace(/sin⁻¹\(/g, "asin(")
       .replace(/cos⁻¹\(/g, "acos(")
       .replace(/tan⁻¹\(/g, "atan(")
       .replace(/R→P\(/g, "rectAPolar(")
+      .replace(/P→R\(/g, "polarARect(")
       .replace(/∛\(/g, "cbrt(")
       .replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*\(([^()]+)\)/g, "raizN($1, $2)")
       .replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*(-?\d+(?:\.\d+)?)/g, "raizN($1, $2)")
@@ -71,8 +85,8 @@ function evaluarCientifica(exprRaw) {
     // Porcentaje cuando '%' va al final o antes de operador/paréntesis; módulo cuando va entre dos números
     expr = expr.replace(/(\d+(?:\.\d+)?|\))%(?!\s*(?:\d|\.|\(|[A-Za-z_]))/g, "($1/100)");
     // Multiplicación implícita
-    expr = expr.replace(/(\d)(\(|Math\.PI|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
-    expr = expr.replace(/(\))(\d|\()/g, "$1*$2");
+    expr = expr.replace(/(\d)(\(|Math\.PI|Math\.E|Math\.exp|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
+    expr = expr.replace(/(\))(\d|\(|Math\.PI|Math\.E)/g, "$1*$2");
 
     const sin = x => Math.sin(modoRadianes ? x : x * Math.PI / 180);
     const cos = x => Math.cos(modoRadianes ? x : x * Math.PI / 180);
@@ -83,12 +97,13 @@ function evaluarCientifica(exprRaw) {
     const log = x => Math.log10(x);
     const ln = x => Math.log(x);
     const cbrt = x => raizN(3, x);
+    const pow10 = x => Math.pow(10, x);
 
     const fn = new Function(
-      "sin", "cos", "tan", "asin", "acos", "atan", "log", "ln", "cbrt", "raizN", "factorial", "rectAPolar",
+      "sin", "cos", "tan", "asin", "acos", "atan", "log", "ln", "cbrt", "pow10", "raizN", "factorial", "rectAPolar", "polarARect",
       `return (${expr});`
     );
-    const res = fn(sin, cos, tan, asin, acos, atan, log, ln, cbrt, raizN, factorial, rectAPolar);
+    const res = fn(sin, cos, tan, asin, acos, atan, log, ln, cbrt, pow10, raizN, factorial, rectAPolar, polarARect);
 
     if (typeof res === "string") return res;
     if (typeof res === "number") {
@@ -101,8 +116,8 @@ function evaluarCientifica(exprRaw) {
   }
 }
 
-const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "log(", "ln(", "R→P("]);
-const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√(", "ˣ√", "%"]);
+const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "log(", "ln(", "eˣ(", "10ˣ(", "R→P(", "P→R("]);
+const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√(", "ˣ√", "%", "!"]);
 
 document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -114,21 +129,49 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
       esResultado = false;
     } else if (val === "DEL") {
       esResultado = false;
-      const tokens = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "R→P(", "sin(", "cos(", "tan(", "log(", "ln(", "√(", "∛(", "ˣ√(", "ˣ√", "×10^-", "*10^-"];
+      const tokens = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "R→P(", "P→R(", "eˣ(", "10ˣ(", "sin(", "cos(", "tan(", "log(", "ln(", "√(", "∛(", "ˣ√(", "ˣ√", "×10^-", "×10^", "*10^-", "ANS"];
       const match = tokens.find(t => expresion.endsWith(t));
       expresion = match ? expresion.slice(0, -match.length) : expresion.slice(0, -1);
     } else if (val === "=") {
       const resSci = evaluarCientifica(limpio);
       if (limpio) {
-        const valReusar = (!resSci.startsWith("Error") && !resSci.includes("∠")) ? resSci : limpio;
+        const esNumValido = !resSci.startsWith("Error") && !resSci.includes("∠") && !resSci.includes(" j");
+        if (esNumValido) ultimoAns = resSci;
+        const valReusar = esNumValido ? resSci : limpio;
         agregarHistorial("sci", `${limpio} = ${resSci}`, valReusar);
       }
       expresion = resSci;
       esResultado = !expresion.startsWith("Error");
+    } else if (val === "x²") {
+      if (limpio && !limpio.startsWith("Error") && !/[+\-×÷^(,%]$/.test(limpio)) {
+        expresion = /^[0-9.]+$/.test(limpio) ? `${limpio}^2` : `(${limpio})^2`;
+      } else {
+        expresion += "^2";
+      }
+      esResultado = false;
+    } else if (val === "1/x") {
+      if (limpio && !limpio.startsWith("Error") && !/[+\-×÷^(,%]$/.test(limpio)) {
+        expresion = `1/(${limpio})`;
+      } else {
+        expresion += "1/(";
+      }
+      esResultado = false;
+    } else if (val === "±") {
+      if (!limpio || limpio.startsWith("Error")) {
+        expresion = "-";
+      } else if (limpio.startsWith("-(") && limpio.endsWith(")")) {
+        expresion = limpio.slice(2, -1);
+      } else if (/^-[0-9.]+$/.test(limpio)) {
+        expresion = limpio.slice(1);
+      } else if (/^[0-9.]+$/.test(limpio)) {
+        expresion = `-${limpio}`;
+      } else {
+        expresion = `-(${limpio})`;
+      }
+      esResultado = false;
     } else if (envolventes.has(val) && limpio && !limpio.startsWith("Error") && !/[+\-×÷^(,%]$/.test(limpio)) {
-      // Arropa visualmente el valor actual en pantalla y espera a que el usuario presione '='
-      if (val === "R→P(" && !limpio.includes(",")) {
-        expresion = `R→P(${limpio},`;
+      if ((val === "R→P(" || val === "P→R(") && !limpio.includes(",")) {
+        expresion = `${val}${limpio},`;
       } else {
         expresion = `${val}${limpio})`;
       }
@@ -238,7 +281,6 @@ function evaluarBooleana() {
 
     const fn = new Function(...vars, `return Number(Boolean(${jsExpr}));`);
 
-    // Salida puntual
     const valsPuntual = vars.map(v => {
       const chk = document.getElementById(`chk-${v}`);
       return chk && chk.checked ? 1 : 0;
@@ -247,7 +289,6 @@ function evaluarBooleana() {
     salidaBool.textContent = `SALIDA ACTUAL: ${outActual}`;
     salidaBool.style.color = "var(--green)";
 
-    // Tabla de verdad y mintérminos
     const total = 1 << vars.length;
     const filas = [`${vars.join(" | ")} | SALIDA`, "-".repeat(vars.length * 4 + 7)];
     const minterms = [];
@@ -435,7 +476,7 @@ function calcularBases(omitirHist = false) {
   }
 }
 
-document.getElementById("btn-bases-calc").addEventListener("click", calcularBases);
+document.getElementById("btn-bases-calc").addEventListener("click", () => calcularBases(false));
 document.getElementById("btn-bases-clear").addEventListener("click", () => {
   document.getElementById("base-val1").value = "";
   document.getElementById("base-val2").value = "0";
@@ -461,14 +502,13 @@ document.getElementById("demo-hex").addEventListener("click", () => {
   document.getElementById("base-val1").value = "FF";
   document.querySelector('#base1-radios [data-base="16"]').click();
   document.getElementById("base-val2").value = "0";
-  calcularBases();
+  calcularBases(false);
 });
 
 // Registrar Service Worker para modo Offline / PWA
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
-
 
 // ================= GESTOR DE HISTORIAL DESPLEGABLE (SCI / BOOL / BASE) =================
 const historiales = { sci: [], bool: [], base: [] };

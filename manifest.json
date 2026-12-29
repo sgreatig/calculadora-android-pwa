@@ -1,5 +1,5 @@
 {
-  "name": "Calculadora Ingeniería y Lógica Digital — S-GReat-InG",
+  "name": "Calculadora Ingeniería y Lógica Digital — HADASA",
   "short_name": "Calc Ing & Lógica",
   "description": "Calculadora científica con prefijos SI, fasores polares, álgebra booleana (Quine-McCluskey y De Morgan) y aritmética multibase.",
   "start_url": "./index.html",

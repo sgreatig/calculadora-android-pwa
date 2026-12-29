@@ -1,5 +1,14 @@
-const CACHE_NAME = "calc-ing-v6";
-const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./i18n.js", "./manifest.json"];
+const CACHE_NAME = "calc-ing-v7";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./style.css",
+  "./app.js",
+  "./i18n.js",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
+];
 
 self.addEventListener("install", e => {
   self.skipWaiting();
