@@ -36,7 +36,10 @@
 
       <div class="sub-bar">
         <span class="label-si">Prefijos SI:</span>
-        <button id="btn-modo-angular" class="btn-mode deg">Modo: DEG</button>
+        <div class="sub-bar-actions">
+          <button id="btn-sd" type="button" class="btn-sd" title="Alternar Fracción / Decimal">S⇄D</button>
+          <button id="btn-modo-angular" class="btn-mode deg">Modo: DEG</button>
+        </div>
       </div>
 
       <div class="grid-prefijos">
@@ -79,7 +82,10 @@
         <button class="btn-fn compact" data-val="x²">x²</button>
         <button class="btn-fn compact" data-val="1/x">1/x</button>
         <button class="btn-fn compact" data-val="±">±</button>
-        <button class="btn-fn compact" data-val="ANS">ANS</button>
+        <div class="split-par">
+          <button class="btn-fn compact" data-val="⌟">a/b</button>
+          <button class="btn-fn compact" data-val="ANS">ANS</button>
+        </div>
         <div class="split-par">
           <button class="btn-fn compact" data-val="(">(</button>
           <button class="btn-fn compact" data-val=")">)</button>
