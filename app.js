@@ -57,10 +57,118 @@ function polarARect(r, ang) {
   return `${x} ${signo} j${Math.abs(y)}`;
 }
 
+function evaluarFraccionExacta(exprRaw) {
+  let s = exprRaw.trim()
+    .replace(/(\d+)⌟(\d+)/g, "($1/$2)")
+    .replace(/\bANS\b/g, `(${ultimoAns})`)
+    .replace(/×10\^(-?\d+)/g, (_, p) => `*(10^(${p}))`)
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/");
+
+  if (!/^[0-9.\s+\-*/^()]+$/.test(s)) return null;
+
+  const tokens = [];
+  let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    if (/[0-9.]/.test(ch)) {
+      let numStr = "";
+      while (i < s.length && /[0-9.]/.test(s[i])) numStr += s[i++];
+      const val = Number(numStr);
+      if (Number.isNaN(val)) throw new Error("Número inválido");
+      const decPart = numStr.split(".")[1];
+      if (!decPart) {
+        tokens.push({ type: "num", val: new Frac(val, 1) });
+      } else {
+        const scale = Math.pow(10, decPart.length);
+        tokens.push({ type: "num", val: new Frac(Math.round(val * scale), scale) });
+      }
+      continue;
+    }
+    if ("+-*/^()".includes(ch)) {
+      tokens.push({ type: "op", val: ch });
+      i++;
+      continue;
+    }
+    return null;
+  }
+
+  let pos = 0;
+  function parseExpr() {
+    let left = parseTerm();
+    while (pos < tokens.length && (tokens[pos].val === "+" || tokens[pos].val === "-")) {
+      const op = tokens[pos++].val;
+      const right = parseTerm();
+      if (!left || !right) return null;
+      left = op === "+" ? left.add(right) : left.sub(right);
+    }
+    return left;
+  }
+  function parseTerm() {
+    let left = parsePow();
+    while (pos < tokens.length && (tokens[pos].val === "*" || tokens[pos].val === "/")) {
+      const op = tokens[pos++].val;
+      const right = parsePow();
+      if (!left || !right) return null;
+      left = op === "*" ? left.mul(right) : left.div(right);
+    }
+    return left;
+  }
+  function parsePow() {
+    let base = parseUnary();
+    if (pos < tokens.length && tokens[pos].val === "^") {
+      pos++;
+      const exp = parsePow();
+      if (!base || !exp) return null;
+      return base.pow(exp);
+    }
+    return base;
+  }
+  function parseUnary() {
+    if (pos < tokens.length && tokens[pos].val === "-") {
+      pos++;
+      const v = parseUnary();
+      return v ? new Frac(-v.num, v.den) : null;
+    }
+    if (pos < tokens.length && tokens[pos].val === "+") {
+      pos++;
+      return parseUnary();
+    }
+    return parseAtom();
+  }
+  function parseAtom() {
+    if (pos >= tokens.length) return null;
+    const tok = tokens[pos++];
+    if (tok.type === "num") return tok.val;
+    if (tok.val === "(") {
+      const inside = parseExpr();
+      if (!inside || pos >= tokens.length || tokens[pos++].val !== ")") return null;
+      return inside;
+    }
+    return null;
+  }
+
+  const res = parseExpr();
+  if (!res || pos !== tokens.length) return null;
+  return res;
+}
+
 function evaluarCientifica(exprRaw) {
   if (!exprRaw.trim()) return "0";
+  ultimoEstadoSD = null;
   try {
+    // 1. Evaluación racional exacta (fracciones a/b y divisiones racionales)
+    const tieneFraccion = exprRaw.includes("⌟");
+    const resFrac = evaluarFraccionExacta(exprRaw);
+    if (resFrac && (tieneFraccion || resFrac.den > 1)) {
+      ultimoEstadoSD = { frac: resFrac, paso: 0 };
+      return resFrac.toString();
+    }
+
+    // 2. Evaluación científica general
     let expr = exprRaw.trim()
+      .replace(/(\d+)⌟(\d+)/g, "($1/$2)")
       .replace(/\bANS\b/g, `(${ultimoAns})`)
       .replace(/eˣ\(/g, "Math.exp(")
       .replace(/10ˣ\(/g, "pow10(")
@@ -79,25 +187,12 @@ function evaluarCientifica(exprRaw) {
       .replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*(-?\d+(?:\.\d+)?)/g, "raizN($1, $2)")
       .replace(/√\(/g, "Math.sqrt(");
 
-    // Factorial: 5! -> factorial(5)
     expr = expr.replace(/(\d+)!/g, "factorial($1)");
     expr = expr.replace(/(\([^()]+\))!/g, "factorial$1");
-    // Porcentaje cuando '%' va al final o antes de operador/paréntesis; módulo cuando va entre dos números
     expr = expr.replace(/(\d+(?:\.\d+)?|\))%(?!\s*(?:\d|\.|\(|[A-Za-z_]))/g, "($1/100)");
-    // Multiplicación implícita
     expr = expr.replace(/(\d)(\(|Math\.PI|Math\.E|Math\.exp|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
     expr = expr.replace(/(\))(\d|\(|Math\.PI|Math\.E|Math\.exp|pow10)/g, "$1*$2");
     expr = expr.replace(/(Math\.PI|Math\.E)(\d|\(|Math\.PI|Math\.E|Math\.exp|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
-
-
-    // Factorial: 5! -> factorial(5)
-    expr = expr.replace(/(\d+)!/g, "factorial($1)");
-    expr = expr.replace(/(\([^()]+\))!/g, "factorial$1");
-    // Porcentaje cuando '%' va al final o antes de operador/paréntesis; módulo cuando va entre dos números
-    expr = expr.replace(/(\d+(?:\.\d+)?|\))%(?!\s*(?:\d|\.|\(|[A-Za-z_]))/g, "($1/100)");
-    // Multiplicación implícita
-    expr = expr.replace(/(\d)(\(|Math\.PI|Math\.E|Math\.exp|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
-    expr = expr.replace(/(\))(\d|\(|Math\.PI|Math\.E)/g, "$1*$2");
 
     const sin = x => Math.sin(modoRadianes ? x : x * Math.PI / 180);
     const cos = x => Math.cos(modoRadianes ? x : x * Math.PI / 180);
@@ -119,6 +214,8 @@ function evaluarCientifica(exprRaw) {
     if (typeof res === "string") return res;
     if (typeof res === "number") {
       if (!Number.isFinite(res)) return "Error matemático";
+      const fConv = decimalAFraccion(res);
+      if (fConv && fConv.den > 1) ultimoEstadoSD = { frac: fConv, paso: 0 };
       return String(Number(res.toFixed(8)));
     }
     return String(res);
