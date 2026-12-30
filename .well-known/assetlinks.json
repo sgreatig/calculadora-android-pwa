@@ -1,14 +1,8 @@
-[
-  {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "io.github.sgreatig.twa",
-      "sha256_cert_fingerprints": [
-        "00:DC:E0:1B:59:C8:BD:40:26:04:6F:C8:8C:F3:FD:90:91:29:57:08:AB:13:D6:CA:29:1E:96:05:DC:DE:A6:81"
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.hadasapps.calc.twa",
+        "sha256_cert_fingerprints": ["98:E5:FD:F4:D6:C8:BD:08:EC:7E:5E:3E:4D:56:1E:76:6F:2B:9F:79:A5:41:45:CB:F6:9E:4C:59:79:B6:A2:A3"]
+      }
+    }]
