@@ -15,7 +15,12 @@
       <stop offset="50%" stop-color="#2563eb"/>
       <stop offset="100%" stop-color="#172554"/>
     </linearGradient>
-    <linearGradient id="titleMix" gradientUnits="userSpaceOnUse" x1="380" y1="150" x2="940" y2="210">
+    <linearGradient id="metalBlueOutB" gradientUnits="userSpaceOnUse" x1="292" y1="218" x2="340" y2="232">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="titleMix" gradientUnits="userSpaceOnUse" x1="395" y1="150" x2="940" y2="210">
       <stop offset="0%" stop-color="#60a5fa"/>
       <stop offset="45%" stop-color="#4ade80"/>
       <stop offset="100%" stop-color="#ffe135"/>
@@ -25,7 +30,7 @@
   <!-- Fondo panorámico oscuro -->
   <rect width="1024" height="500" fill="url(#bgBanner)"/>
 
-  <!-- Cuadrícula sutil de ingeniería en el fondo -->
+  <!-- Cuadrícula sutil de ingeniería -->
   <g stroke="#313244" stroke-width="1" opacity="0.35">
     <line x1="0" y1="100" x2="1024" y2="100"/>
     <line x1="0" y1="200" x2="1024" y2="200"/>
@@ -41,12 +46,19 @@
   <rect x="14" y="14" width="996" height="472" rx="28" fill="none" stroke="url(#metalBlueB)" stroke-width="6"/>
 
   <!-- IZQUIERDA: Isotipo Compuerta HADASA -->
-  <rect x="275" y="218" width="68" height="14" rx="7" fill="url(#metalBlueB)"/>
+  <!-- Pata de salida conectando borde derecho de D (x=300) con S (cx=354) -->
+  <rect x="292" y="218" width="52" height="14" rx="7" fill="url(#metalBlueOutB)"/>
+
+  <!-- Cuerpo D -->
   <path d="M 150 135 L 210 135 A 90 90 0 0 1 210 315 L 150 315 Z"
         fill="#0b0b12" stroke="url(#beeGreenB)" stroke-width="16" stroke-linejoin="round"/>
+
+  <!-- H horizontal simétrica -->
   <rect x="143" y="168" width="14" height="114" rx="7" fill="url(#metalBlueB)"/>
   <rect x="98" y="174" width="104" height="14" rx="7" fill="url(#metalBlueB)"/>
   <rect x="98" y="262" width="104" height="14" rx="7" fill="url(#metalBlueB)"/>
+
+  <!-- Letra G central en amarillo banana -->
   <text x="242" y="246" text-anchor="middle" fill="#ffe135" font-family="DejaVu Sans, Arial, sans-serif" font-size="56" font-weight="bold">G</text>
 
   <!-- Nodos A, A', S -->
@@ -56,24 +68,24 @@
   <circle cx="78" cy="269" r="23" fill="#ffe135" stroke="#0b0b12" stroke-width="4"/>
   <text x="80" y="277" text-anchor="middle" fill="#11111b" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="bold">A'</text>
 
-  <circle cx="356" cy="225" r="23" fill="#ffe135" stroke="#0b0b12" stroke-width="4"/>
-  <text x="356" y="233" text-anchor="middle" fill="#11111b" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold">S</text>
+  <circle cx="354" cy="225" r="23" fill="#ffe135" stroke="#0b0b12" stroke-width="4"/>
+  <text x="354" y="233" text-anchor="middle" fill="#11111b" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold">S</text>
 
   <!-- Sello HADASA bajo la compuerta -->
   <text x="215" y="382" text-anchor="middle" fill="#cdd6f4" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="bold" letter-spacing="6">HADASA</text>
   <text x="215" y="410" text-anchor="middle" fill="#f3dfa2" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" letter-spacing="2">ENGINEERING &amp; LOGIC</text>
 
-  <!-- DERECHA: Título de la App y Píldoras de Funciones -->
-  <text x="415" y="165" fill="url(#titleMix)" font-family="DejaVu Sans, Arial, sans-serif" font-size="56" font-weight="bold">Calc HADASA</text>
-  <text x="417" y="212" fill="#cdd6f4" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="bold">Calculadora de Ingeniería &amp; Lógica Digital</text>
+  <!-- DERECHA: Título de la App y Píldoras encuadradas sin desbordar -->
+  <text x="405" y="162" fill="url(#titleMix)" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold">Calc HADASA</text>
+  <text x="407" y="208" fill="#cdd6f4" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold">Calculadora de Ingeniería &amp; Lógica Digital</text>
 
-  <!-- 3 Pastillas de características -->
-  <rect x="415" y="248" width="540" height="46" rx="12" fill="#1e1e2e" stroke="#60a5fa" stroke-width="2.5"/>
-  <text x="438" y="277" fill="#93c5fd" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="bold">⚡ Científica · Prefijos SI · Fracciones a/b · Fasores</text>
+  <!-- 3 Pastillas de características (width=575, font-size=18) -->
+  <rect x="405" y="246" width="575" height="46" rx="12" fill="#1e1e2e" stroke="#60a5fa" stroke-width="2.5"/>
+  <text x="424" y="275" fill="#93c5fd" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold">⚡ Científica · Prefijos SI · Fracciones a/b · Fasores</text>
 
-  <rect x="415" y="308" width="540" height="46" rx="12" fill="#1e1e2e" stroke="#4ade80" stroke-width="2.5"/>
-  <text x="438" y="337" fill="#86efac" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="bold">🔲 Álgebra Booleana · Quine-McCluskey · De Morgan</text>
+  <rect x="405" y="306" width="575" height="46" rx="12" fill="#1e1e2e" stroke="#4ade80" stroke-width="2.5"/>
+  <text x="424" y="335" fill="#86efac" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold">🔲 Álgebra Booleana · Quine-McCluskey · De Morgan</text>
 
-  <rect x="415" y="368" width="540" height="46" rx="12" fill="#1e1e2e" stroke="#ffe135" stroke-width="2.5"/>
-  <text x="438" y="397" fill="#fef08a" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="bold">🔢 Conversor Multibase (DEC/BIN/HEX/OCT) &amp; Bits</text>
+  <rect x="405" y="366" width="575" height="46" rx="12" fill="#1e1e2e" stroke="#ffe135" stroke-width="2.5"/>
+  <text x="424" y="395" fill="#fef08a" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold">🔢 Conversor Multibase (DEC/BIN/HEX/OCT) &amp; Bits</text>
 </svg>
