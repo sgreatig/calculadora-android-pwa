@@ -13,9 +13,11 @@ let expresion = "";
 let esResultado = false;
 let modoRadianes = false;
 let ultimoAns = "0";
+let ultimoEstadoSD = null; // { frac, paso }
 
 const pantalla = document.getElementById("pantalla-cientifica");
 const btnModo = document.getElementById("btn-modo-angular");
+const btnSD = document.getElementById("btn-sd");
 
 btnModo.addEventListener("click", () => {
   modoRadianes = !modoRadianes;
@@ -23,43 +25,126 @@ btnModo.addEventListener("click", () => {
   btnModo.className = modoRadianes ? "btn-mode rad" : "btn-mode deg";
 });
 
-function factorial(n) {
-  if (n < 0 || !Number.isInteger(n)) throw new Error("Factorial requiere entero >= 0");
-  if (n > 170) throw new Error("Desbordamiento");
-  let r = 1;
-  for (let i = 2; i <= n; i++) r *= i;
-  return r;
-}
-
-function raizN(indice, valor) {
-  if (indice === 0) throw new Error("Índice 0 no válido");
-  if (valor < 0) {
-    if (Number.isInteger(indice) && Math.abs(indice) % 2 === 1) {
-      return -Math.pow(-valor, 1 / indice);
-    }
-    throw new Error("Raíz par de negativo");
+// --- Utilidades de Fracciones Exactas (Algoritmo de Euclides) ---
+function mcd(a, b) {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b !== 0) {
+    const t = b;
+    b = a % b;
+    a = t;
   }
-  return Math.pow(valor, 1 / indice);
+  return a || 1;
 }
 
-function rectAPolar(x, y) {
-  const mag = Math.hypot(x, y);
-  const rad = Math.atan2(y, x);
-  const ang = modoRadianes ? `${rad.toFixed(4)} rad` : `${(rad * 180 / Math.PI).toFixed(4)}°`;
-  return `${Number(mag.toFixed(4))} ∠ ${ang}`;
+class Frac {
+  constructor(num, den = 1) {
+    if (den === 0) throw new Error("División por cero");
+    if (den < 0) { num = -num; den = -den; }
+    const g = mcd(num, den);
+    this.num = num / g;
+    this.den = den / g;
+  }
+  add(o) { return new Frac(this.num * o.den + o.num * this.den, this.den * o.den); }
+  sub(o) { return new Frac(this.num * o.den - o.num * this.den, this.den * o.den); }
+  mul(o) { return new Frac(this.num * o.num, this.den * o.den); }
+  div(o) { return new Frac(this.num * o.den, this.den * o.num); }
+  pow(o) {
+    if (o.den !== 1) return null;
+    const exp = o.num;
+    if (exp === 0) return new Frac(1, 1);
+    if (exp > 0) return new Frac(Math.pow(this.num, exp), Math.pow(this.den, exp));
+    return new Frac(Math.pow(this.den, -exp), Math.pow(this.num, -exp));
+  }
+  toString() {
+    return this.den === 1 ? String(this.num) : `${this.num}/${this.den}`;
+  }
+  toMixed() {
+    if (this.den === 1 || Math.abs(this.num) <= this.den) return this.toString();
+    const entero = Math.trunc(this.num / this.den);
+    const resto = Math.abs(this.num % this.den);
+    return `${entero} ${resto}/${this.den}`;
+  }
+  toDecimal() {
+    return String(Number((this.num / this.den).toFixed(8)));
+  }
 }
 
-function polarARect(r, ang) {
-  const rad = modoRadianes ? ang : ang * Math.PI / 180;
-  const x = Number((r * Math.cos(rad)).toFixed(4));
-  const y = Number((r * Math.sin(rad)).toFixed(4));
-  const signo = y < 0 ? "-" : "+";
-  return `${x} ${signo} j${Math.abs(y)}`;
+function decimalAFraccion(x, maxDen = 1000000) {
+  if (!Number.isFinite(x)) return null;
+  if (Number.isInteger(x)) return new Frac(x, 1);
+  const signo = x < 0 ? -1 : 1;
+  x = Math.abs(x);
+  let h1 = 1, h2 = 0, k1 = 0, k2 = 1;
+  let b = x;
+  do {
+    const a = Math.floor(b);
+    let aux = h1; h1 = a * h1 + h2; h2 = aux;
+    aux = k1; k1 = a * k1 + k2; k2 = aux;
+    if (Math.abs(x - h1 / k1) < 1e-9) break;
+    b = 1 / (b - a);
+  } while (k1 <= maxDen && Number.isFinite(b));
+  if (k1 > maxDen) return null;
+  return new Frac(signo * h1, k1);
+}
+
+function parsearTextoAFraccion(txt) {
+  const s = txt.trim();
+  // Mixta: "2 1/72"
+  const mMix = s.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
+  if (mMix) {
+    const ent = Number(mMix[1]), num = Number(mMix[2]), den = Number(mMix[3]);
+    if (den === 0) return null;
+    const signo = ent < 0 ? -1 : 1;
+    return new Frac(signo * (Math.abs(ent) * den + num), den);
+  }
+  // Simple: "145/72" o "9⌟8"
+  const mFrac = s.match(/^(-?\d+)\s*[/⌟]\s*(\d+)$/);
+  if (mFrac) {
+    const num = Number(mFrac[1]), den = Number(mFrac[2]);
+    if (den === 0) return null;
+    return new Frac(num, den);
+  }
+  // Decimal: "2.01388889"
+  const num = Number(s);
+  if (!Number.isNaN(num) && Number.isFinite(num)) {
+    return decimalAFraccion(num);
+  }
+  return null;
+}
+
+if (btnSD) {
+  btnSD.addEventListener("click", () => {
+    const limpio = expresion.trim();
+    if (!limpio || limpio.startsWith("Error")) return;
+
+    if (!ultimoEstadoSD) {
+      const f = parsearTextoAFraccion(limpio);
+      if (!f || f.den === 1) return;
+      const esDecimalActual = !limpio.includes("/") && !limpio.includes("⌟");
+      ultimoEstadoSD = { frac: f, paso: esDecimalActual ? 2 : 0 };
+    }
+
+    const f = ultimoEstadoSD.frac;
+    const tieneMixta = Math.abs(f.num) > f.den && f.den > 1;
+    if (ultimoEstadoSD.paso === 0) {
+      expresion = tieneMixta ? f.toMixed() : f.toDecimal();
+      ultimoEstadoSD.paso = tieneMixta ? 1 : 2;
+    } else if (ultimoEstadoSD.paso === 1) {
+      expresion = f.toDecimal();
+      ultimoEstadoSD.paso = 2;
+    } else {
+      expresion = f.toString();
+      ultimoEstadoSD.paso = 0;
+    }
+    esResultado = true;
+    pantalla.value = expresion;
+  });
 }
 
 function evaluarFraccionExacta(exprRaw) {
   let s = exprRaw.trim()
-    .replace(/(\d+)⌟(\d+)/g, "($1/$2)")
+    .replace(/(\d+)\s*⌟\s*(\d+)/g, "($1/$2)")
     .replace(/\bANS\b/g, `(${ultimoAns})`)
     .replace(/×10\^(-?\d+)/g, (_, p) => `*(10^(${p}))`)
     .replace(/×/g, "*")
@@ -154,6 +239,40 @@ function evaluarFraccionExacta(exprRaw) {
   return res;
 }
 
+function factorial(n) {
+  if (n < 0 || !Number.isInteger(n)) throw new Error("Factorial requiere entero >= 0");
+  if (n > 170) throw new Error("Desbordamiento");
+  let r = 1;
+  for (let i = 2; i <= n; i++) r *= i;
+  return r;
+}
+
+function raizN(indice, valor) {
+  if (indice === 0) throw new Error("Índice 0 no válido");
+  if (valor < 0) {
+    if (Number.isInteger(indice) && Math.abs(indice) % 2 === 1) {
+      return -Math.pow(-valor, 1 / indice);
+    }
+    throw new Error("Raíz par de negativo");
+  }
+  return Math.pow(valor, 1 / indice);
+}
+
+function rectAPolar(x, y) {
+  const mag = Math.hypot(x, y);
+  const rad = Math.atan2(y, x);
+  const ang = modoRadianes ? `${rad.toFixed(4)} rad` : `${(rad * 180 / Math.PI).toFixed(4)}°`;
+  return `${Number(mag.toFixed(4))} ∠ ${ang}`;
+}
+
+function polarARect(r, ang) {
+  const rad = modoRadianes ? ang : ang * Math.PI / 180;
+  const x = Number((r * Math.cos(rad)).toFixed(4));
+  const y = Number((r * Math.sin(rad)).toFixed(4));
+  const signo = y < 0 ? "-" : "+";
+  return `${x} ${signo} j${Math.abs(y)}`;
+}
+
 function evaluarCientifica(exprRaw) {
   if (!exprRaw.trim()) return "0";
   ultimoEstadoSD = null;
@@ -168,7 +287,7 @@ function evaluarCientifica(exprRaw) {
 
     // 2. Evaluación científica general
     let expr = exprRaw.trim()
-      .replace(/(\d+)⌟(\d+)/g, "($1/$2)")
+      .replace(/(\d+)\s*⌟\s*(\d+)/g, "($1/$2)")
       .replace(/\bANS\b/g, `(${ultimoAns})`)
       .replace(/eˣ\(/g, "Math.exp(")
       .replace(/10ˣ\(/g, "pow10(")
@@ -225,7 +344,7 @@ function evaluarCientifica(exprRaw) {
 }
 
 const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "log(", "ln(", "eˣ(", "10ˣ(", "R→P(", "P→R("]);
-const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√(", "ˣ√", "%", "!"]);
+const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√(", "ˣ√", "%", "!", "⌟"]);
 
 document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -235,8 +354,10 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
     if (val === "C") {
       expresion = "";
       esResultado = false;
+      ultimoEstadoSD = null;
     } else if (val === "DEL") {
       esResultado = false;
+      ultimoEstadoSD = null;
       const tokens = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "R→P(", "P→R(", "eˣ(", "10ˣ(", "sin(", "cos(", "tan(", "log(", "ln(", "√(", "∛(", "ˣ√(", "ˣ√", "×10^-", "×10^", "*10^-", "ANS"];
       const match = tokens.find(t => expresion.endsWith(t));
       expresion = match ? expresion.slice(0, -match.length) : expresion.slice(0, -1);
@@ -244,13 +365,16 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
       const resSci = evaluarCientifica(limpio);
       if (limpio) {
         const esNumValido = !resSci.startsWith("Error") && !resSci.includes("∠") && !resSci.includes(" j");
-        if (esNumValido) ultimoAns = resSci;
-        const valReusar = esNumValido ? resSci : limpio;
+        if (esNumValido) {
+          ultimoAns = resSci.includes("/") ? resSci.replace("/", "⌟") : resSci;
+        }
+        const valReusar = esNumValido ? (resSci.includes("/") ? resSci.replace("/", "⌟") : resSci) : limpio;
         agregarHistorial("sci", `${limpio} = ${resSci}`, valReusar);
       }
       expresion = resSci;
       esResultado = !expresion.startsWith("Error");
     } else if (val === "x²") {
+      ultimoEstadoSD = null;
       if (limpio && !limpio.startsWith("Error") && !/[+\-×÷^(,%]$/.test(limpio)) {
         expresion = /^[0-9.]+$/.test(limpio) ? `${limpio}^2` : `(${limpio})^2`;
       } else {
@@ -258,6 +382,7 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
       }
       esResultado = false;
     } else if (val === "1/x") {
+      ultimoEstadoSD = null;
       if (limpio && !limpio.startsWith("Error") && !/[+\-×÷^(,%]$/.test(limpio)) {
         expresion = `1/(${limpio})`;
       } else {
@@ -265,19 +390,21 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
       }
       esResultado = false;
     } else if (val === "±") {
+      ultimoEstadoSD = null;
       if (!limpio || limpio.startsWith("Error")) {
         expresion = "-";
       } else if (limpio.startsWith("-(") && limpio.endsWith(")")) {
         expresion = limpio.slice(2, -1);
-      } else if (/^-[0-9.]+$/.test(limpio)) {
+      } else if (/^-[0-9./⌟]+$/.test(limpio)) {
         expresion = limpio.slice(1);
-      } else if (/^[0-9.]+$/.test(limpio)) {
+      } else if (/^[0-9./⌟]+$/.test(limpio)) {
         expresion = `-${limpio}`;
       } else {
         expresion = `-(${limpio})`;
       }
       esResultado = false;
     } else if (envolventes.has(val) && limpio && !limpio.startsWith("Error") && !/[+\-×÷^(,%]$/.test(limpio)) {
+      ultimoEstadoSD = null;
       if ((val === "R→P(" || val === "P→R(") && !limpio.includes(",")) {
         expresion = `${val}${limpio},`;
       } else {
@@ -285,15 +412,18 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
       }
       esResultado = false;
     } else if (esResultado && limpio) {
+      ultimoEstadoSD = null;
+      const baseCont = limpio.includes("/") ? limpio.replace("/", "⌟") : limpio;
       if (val === "!") {
-        expresion = /[+\-×÷^ ]/.test(limpio) ? `(${limpio})!` : `${limpio}!`;
+        expresion = /[+\-×÷^ ]/.test(baseCont) ? `(${baseCont})!` : `${baseCont}!`;
       } else if (opsCont.has(val) || val.startsWith("×10^") || val.startsWith("*10^")) {
-        expresion = limpio + val;
+        expresion = baseCont + val;
       } else {
         expresion = val;
       }
       esResultado = false;
     } else {
+      ultimoEstadoSD = null;
       if (limpio.startsWith("Error")) expresion = "";
       esResultado = false;
       expresion += val;
