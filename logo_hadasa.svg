@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Verde abejorro metálico para la D -->
+    <linearGradient id="beeGreen" gradientUnits="userSpaceOnUse" x1="168" y1="118" x2="342" y2="326">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="45%" stop-color="#1B6B4F"/>
+      <stop offset="100%" stop-color="#0d3b2a"/>
+    </linearGradient>
+
+    <!-- Azul metálico horizontal para las patas de la H -->
+    <linearGradient id="metalBlueHoriz" gradientUnits="userSpaceOnUse" x1="108" y1="160" x2="228" y2="284">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+
+    <!-- Degradado de transición suave Verde -> Azul -> Verde en la barra vertical donde se unen la H y la D -->
+    <linearGradient id="blendHtoD" gradientUnits="userSpaceOnUse" x1="168" y1="152" x2="168" y2="292">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="18%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="82%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#1B6B4F"/>
+    </linearGradient>
+
+    <!-- Azul metálico para la pata de salida y marco -->
+    <linearGradient id="metalBlueOut" gradientUnits="userSpaceOnUse" x1="330" y1="214" x2="404" y2="230">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="metalBlueFrame" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="492" y2="492">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+
+    <!-- Degradado intermitente azul/verde metálico para HADASA -->
+    <linearGradient id="metalMix" gradientUnits="userSpaceOnUse" x1="130" y1="365" x2="382" y2="400">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="22%" stop-color="#2563eb"/>
+      <stop offset="42%" stop-color="#4ade80"/>
+      <stop offset="60%" stop-color="#1B6B4F"/>
+      <stop offset="80%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+
+    <!-- Degradados metálicos para ENGINEERING & LOGIC -->
+    <linearGradient id="textBlueMetal" gradientUnits="userSpaceOnUse" x1="100" y1="420" x2="250" y2="442">
+      <stop offset="0%" stop-color="#bfdbfe"/>
+      <stop offset="50%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="textGoldMetal" gradientUnits="userSpaceOnUse" x1="255" y1="420" x2="285" y2="442">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#ffe135"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="textGreenMetal" gradientUnits="userSpaceOnUse" x1="290" y1="420" x2="415" y2="442">
+      <stop offset="0%" stop-color="#bbf7d0"/>
+      <stop offset="50%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Fondo oscuro y marco redondeado -->
+  <rect width="512" height="512" rx="108" fill="#11111b"/>
+  <rect x="20" y="20" width="472" height="472" rx="92" fill="#181825" stroke="url(#metalBlueFrame)" stroke-width="10"/>
+
+  <!-- 2. Pata de salida AL FONDO (se dibuja ANTES de la D para que emerja limpia por detrás sin verse dentro) -->
+  <rect x="320" y="214" width="84" height="16" rx="8" fill="url(#metalBlueOut)"/>
+
+  <!-- 3. Cuerpo D de la compuerta AND (tapa el nacimiento interno de la pata de salida) -->
+  <path d="M 168 118 L 238 118 A 104 104 0 0 1 238 326 L 168 326 Z"
+        fill="#0b0b12"
+        stroke="url(#beeGreen)" stroke-width="18" stroke-linejoin="round"/>
+
+  <!-- 4. H horizontal simétrica con transición degradada suave hacia el verde de la D -->
+  <!-- Puente vertical con degradado Verde -> Azul -> Verde en los puntos de unión -->
+  <rect x="160" y="152" width="16" height="140" rx="8" fill="url(#blendHtoD)"/>
+  <!-- Pata superior -->
+  <rect x="108" y="160" width="120" height="16" rx="8" fill="url(#metalBlueHoriz)"/>
+  <!-- Pata inferior -->
+  <rect x="108" y="268" width="120" height="16" rx="8" fill="url(#metalBlueHoriz)"/>
+
+  <!-- 5. Letra G central en amarillo banana -->
+  <text x="276" y="246" text-anchor="middle" fill="#ffe135" font-family="DejaVu Sans, Arial, sans-serif" font-size="66" font-weight="bold">G</text>
+
+  <!-- 6. Bolitas de entradas (A, A') y salida (S) en amarillo banana con contorno negro -->
+  <circle cx="82" cy="168" r="28" fill="#ffe135" stroke="#0b0b12" stroke-width="5"/>
+  <text x="82" y="178" text-anchor="middle" fill="#11111b" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="bold">A</text>
+
+  <circle cx="82" cy="276" r="28" fill="#ffe135" stroke="#0b0b12" stroke-width="5"/>
+  <text x="84" y="286" text-anchor="middle" fill="#11111b" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="bold">A'</text>
+
+  <circle cx="424" cy="222" r="28" fill="#ffe135" stroke="#0b0b12" stroke-width="5"/>
+  <text x="424" y="232" text-anchor="middle" fill="#11111b" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="bold">S</text>
+
+  <!-- 7. Tipografía inferior HADASA + ENGINEERING & LOGIC -->
+  <text x="256" y="395" text-anchor="middle" fill="url(#metalMix)" font-family="DejaVu Sans, Arial, sans-serif" font-size="43" font-weight="bold" letter-spacing="7">HADASA</text>
+
+  <text x="256" y="438" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="bold" letter-spacing="2.5">
+    <tspan fill="url(#textBlueMetal)">ENGINEERING </tspan>
+    <tspan fill="url(#textGoldMetal)">&amp; </tspan>
+    <tspan fill="url(#textGreenMetal)">LOGIC</tspan>
+  </text>
+</svg>
