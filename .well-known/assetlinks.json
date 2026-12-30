@@ -1,8 +1,13 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.hadasapps.calc.twa",
-        "sha256_cert_fingerprints": ["45:BF:D1:D1:32:B3:78:1D:6A:20:CE:D7:5F:2A:2D:70:9D:9A:A9:59:48:9F:1A:21:63:BE:FE:25:9F:A7:A4:ED"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hadasapps.calc.twa",
+      "sha256_cert_fingerprints": [
+        "98:E5:FD:F4:D6:C8:BD:08:EC:7E:5E:3E:4D:56:1E:76:6F:2B:9F:79:A5:41:45:CB:F6:9E:4C:59:79:B6:A2:A3",
+        "45:BF:D1:D1:32:B3:78:1D:6A:20:CE:D7:5F:2A:2D:70:9D:9A:A9:59:48:9F:1A:21:63:BE:FE:25:9F:A7:A4:ED"
+      ]
+    }
+  }
+]
