@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="gB" gradientUnits="userSpaceOnUse" x1="190" y1="88" x2="325" y2="215">
+      <stop offset="0%" stop-color="#4ade80"/><stop offset="50%" stop-color="#1B6B4F"/><stop offset="100%" stop-color="#0d3b2a"/>
+    </linearGradient>
+    <linearGradient id="bB" gradientUnits="userSpaceOnUse" x1="145" y1="100" x2="235" y2="200">
+      <stop offset="0%" stop-color="#93c5fd"/><stop offset="50%" stop-color="#2563eb"/><stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="#11111b"/>
+
+  <!-- Cuerpo silueta de calculadora -->
+  <rect x="86" y="36" width="340" height="440" rx="44" fill="#1e1e2e" stroke="url(#bB)" stroke-width="10"/>
+
+  <!-- Pantalla superior con la compuerta HADASA adentro -->
+  <rect x="114" y="64" width="284" height="172" rx="22" fill="#0b0b12" stroke="#313244" stroke-width="4"/>
+  <rect x="298" y="144" width="54" height="11" rx="5" fill="url(#bB)"/>
+  <path d="M 196 88 L 242 88 A 62 62 0 0 1 242 212 L 196 212 Z" fill="#11111b" stroke="url(#gB)" stroke-width="12"/>
+  <rect x="190" y="112" width="12" height="76" rx="6" fill="url(#bB)"/>
+  <rect x="155" y="116" width="82" height="11" rx="5" fill="url(#bB)"/>
+  <rect x="155" y="173" width="82" height="11" rx="5" fill="url(#bB)"/>
+  <text x="264" y="164" text-anchor="middle" fill="#ffe135" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="bold">G</text>
+  <circle cx="142" cy="121" r="15" fill="#ffe135"/>
+  <text x="142" y="127" text-anchor="middle" fill="#11111b" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">A</text>
+  <circle cx="142" cy="179" r="15" fill="#ffe135"/>
+  <text x="143" y="185" text-anchor="middle" fill="#11111b" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold">A'</text>
+  <circle cx="364" cy="149" r="15" fill="#ffe135"/>
+  <text x="364" y="155" text-anchor="middle" fill="#11111b" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">S</text>
+
+  <!-- Teclado inferior de calculadora (6 teclas) -->
+  <rect x="114" y="254" width="84" height="88" rx="16" fill="#313244"/><text x="156" y="314" text-anchor="middle" fill="#93c5fd" font-family="DejaVu Sans, sans-serif" font-size="44" font-weight="bold">+</text>
+  <rect x="214" y="254" width="84" height="88" rx="16" fill="#313244"/><text x="256" y="314" text-anchor="middle" fill="#4ade80" font-family="DejaVu Sans, sans-serif" font-size="44" font-weight="bold">−</text>
+  <rect x="314" y="254" width="84" height="88" rx="16" fill="#313244"/><text x="356" y="312" text-anchor="middle" fill="#f3dfa2" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="bold">×</text>
+
+  <rect x="114" y="358" width="84" height="88" rx="16" fill="#313244"/><text x="156" y="416" text-anchor="middle" fill="#f3dfa2" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="bold">÷</text>
+  <rect x="214" y="358" width="84" height="88" rx="16" fill="#313244"/><text x="256" y="414" text-anchor="middle" fill="#60a5fa" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="bold">∑√</text>
+  <rect x="314" y="358" width="84" height="88" rx="16" fill="#1B6B4F" stroke="#ffe135" stroke-width="4"/><text x="356" y="418" text-anchor="middle" fill="#ffe135" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="bold">=</text>
+</svg>
