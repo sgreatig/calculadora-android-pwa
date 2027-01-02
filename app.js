@@ -177,6 +177,7 @@ if (btnSD) {
 }
 
 function evaluarFraccionExacta(exprRaw) {
+  if (exprRaw.includes("×10^") || exprRaw.includes("*10^")) return null;
   let s = exprRaw.trim()
     .replace(/(\d+)\s*⌟\s*(\d+)/g, "($1/$2)")
     .replace(/\bANS\b/g, `(${ultimoAns})`)
