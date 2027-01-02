@@ -756,3 +756,15 @@ html body.modo-basico .grid-cientifica > button.cell-pm {
   text-decoration: none !important;
   color: #ffffff !important;
 }
+
+/* Keep bottom rotating banner visible even on 16-row Boolean truth tables (?v=42) */
+#tab-booleana.active {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#tab-booleana .truth-table {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 90px;
+}
