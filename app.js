@@ -911,3 +911,19 @@ document.querySelectorAll(".btn-hist-clear").forEach(btn => {
     refrescarHistorialUI(tipo);
   });
 });
+
+// ================= HUEVO DE PASCUA (TRIPLE TOQUE EN AUTOR) =================
+let toquesAutor = 0;
+let timerAutor = null;
+document.addEventListener("click", (e) => {
+  if (e.target && e.target.id === "author-secret") {
+    toquesAutor++;
+    clearTimeout(timerAutor);
+    timerAutor = setTimeout(() => { toquesAutor = 0; }, 1200);
+    if (toquesAutor >= 3) {
+      toquesAutor = 0;
+      const box = document.getElementById("easter-egg-box");
+      if (box) box.classList.toggle("hidden");
+    }
+  }
+});
