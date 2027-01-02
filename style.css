@@ -656,3 +656,64 @@ html body.modo-basico .cell-pm {
   width: 48% !important;
   justify-self: start !important;
 }
+
+/* === IN-HOUSE HADASA BRAND / SPONSOR BANNER SLOT (?v=37) === */
+.hadasa-banner-slot {
+  display: none;
+  text-decoration: none;
+  background: linear-gradient(135deg, #181825 0%, #0f172a 100%);
+  border: 1px solid #2563eb;
+  border-left: 4px solid #4ade80;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 6px 0;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+html body.modo-basico .hadasa-banner-slot {
+  display: flex !important;
+}
+
+/* Keep history tape balanced above the HADASA banner in Basic Mode */
+html body.modo-basico #hist-drawer-sci {
+  flex: 1 !important;
+  min-height: 110px !important;
+  max-height: 170px !important;
+  margin-bottom: 4px !important;
+}
+
+.hadasa-banner-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hadasa-banner-title {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hadasa-tag {
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+  border: 1px solid #4ade80;
+  font-size: 0.62rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.hadasa-banner-sub {
+  color: #93c5fd;
+  font-size: 0.74rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
