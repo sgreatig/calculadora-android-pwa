@@ -16,6 +16,28 @@ let ultimoAns = "0";
 let ultimoEstadoSD = null; // { frac, paso }
 
 const pantalla = document.getElementById("pantalla-cientifica");
+
+const previewBasica = document.getElementById("preview-basica");
+function actualizarPreviewBasica() {
+  if (!previewBasica) return;
+  const limpio = expresion.trim();
+  if (!limpio || esResultado || limpio.startsWith("Error")) {
+    previewBasica.textContent = "";
+    return;
+  }
+  // Solo previsualizar si hay al menos un operador aritmetico
+  if (!/[+\-×÷%]/.test(limpio.replace(/^-/, ""))) {
+    previewBasica.textContent = "";
+    return;
+  }
+  const res = evaluarCientifica(limpio);
+  if (!res.startsWith("Error")) {
+    previewBasica.textContent = `= ${res}`;
+  } else {
+    previewBasica.textContent = "";
+  }
+}
+
 const btnModo = document.getElementById("btn-modo-angular");
 const btnSD = document.getElementById("btn-sd");
 
@@ -150,6 +172,7 @@ if (btnSD) {
     }
     esResultado = true;
     pantalla.value = expresion;
+    actualizarPreviewBasica();
   });
 }
 
