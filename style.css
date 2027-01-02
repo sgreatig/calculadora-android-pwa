@@ -390,3 +390,10 @@ button:active { opacity: 0.75; }
   opacity: 0.25;
   cursor: not-allowed;
 }
+
+/* Resaltar campo activo en Bases sin teclado nativo */
+#base-val1:focus, #base-val2:focus, #input-booleana:focus {
+  outline: none;
+  border-color: #89b4fa;
+  box-shadow: 0 0 0 2px rgba(137, 180, 250, 0.35);
+}
