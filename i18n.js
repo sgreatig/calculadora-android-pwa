@@ -65,4 +65,18 @@ document.getElementById("btn-lang")?.addEventListener("click", () => {
   }
   document.querySelectorAll(".demo-buttons button").forEach((b, i) => b.textContent = t.demos[i]);
   document.querySelector(".guide-text").innerHTML = t.guide;
+
+  const h1 = document.getElementById("app-title");
+  if (h1) {
+    const fullHtml = lang === "en"
+      ? 'Calc HADASA <span style="color:#4ade80; font-weight:700;">— Engineering &amp; Logic</span>'
+      : 'Calc HADASA <span style="color:#4ade80; font-weight:700;">— Ingeniería &amp; Lógica</span>';
+    h1.dataset.fullHtml = fullHtml;
+    if (document.body.classList.contains("modo-basico")) {
+      h1.innerHTML = '<span style="color:#4ade80; font-weight:700;">Calc HADASA</span>';
+    } else {
+      h1.innerHTML = fullHtml;
+    }
+  }
+
 });

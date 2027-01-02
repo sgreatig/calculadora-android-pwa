@@ -993,8 +993,10 @@ botonesIgualTodos.forEach((btnEq) => {
       }
       const h1 = document.getElementById("app-title");
       if (h1) {
-        if (!h1.dataset.fullTitle) h1.dataset.fullTitle = h1.textContent;
-        h1.textContent = entrandoABasico ? "Calc HADASA" : h1.dataset.fullTitle;
+        if (!h1.dataset.fullHtml) h1.dataset.fullHtml = h1.innerHTML;
+        h1.innerHTML = entrandoABasico
+          ? '<span style="color:#4ade80; font-weight:700;">Calc HADASA</span>'
+          : h1.dataset.fullHtml;
       }
       if (navigator.vibrate) navigator.vibrate(80);
     }, 1000);
