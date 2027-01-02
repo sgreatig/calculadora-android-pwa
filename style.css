@@ -636,3 +636,23 @@ html body.modo-basico #hist-drawer-sci {
 .note-card p {
   margin: 2px 0;
 }
+
+/* === SHOW '%' NEXT TO '±' IN BASIC MODE (?v=35) === */
+html body.modo-basico .pct-abs-cell {
+  display: flex !important;
+  order: 17 !important;
+  grid-column: 1 !important;
+  grid-row: 5 !important;
+  width: 48% !important;
+  justify-self: end !important;
+}
+html body.modo-basico .pct-abs-cell button[data-val="abs("] {
+  display: none !important;
+}
+html body.modo-basico .cell-pm {
+  order: 17 !important;
+  grid-column: 1 !important;
+  grid-row: 5 !important;
+  width: 48% !important;
+  justify-self: start !important;
+}
