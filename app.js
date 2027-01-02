@@ -969,7 +969,7 @@ if (btnIgual) {
         if (!h1.dataset.fullTitle) h1.dataset.fullTitle = h1.textContent;
         h1.textContent = esBasico ? "Calc HADASA" : h1.dataset.fullTitle;
       }
-      if (navigator.vibrate) navigator.vibrate(45);
+      if (navigator.vibrate) navigator.vibrate(80);
       // Asegurar que estamos en la pestaña principal al alternar
       document.querySelector('[data-tab="tab-cientifica"]')?.click();
     }, 1800);

@@ -403,15 +403,11 @@ button:active { opacity: 0.75; }
   display: flex;
   flex-direction: column;
 }
-.preview-basica {
-  display: none;
-}
 
 body.modo-basico nav,
 body.modo-basico .tabs,
 body.modo-basico .si-bar,
 body.modo-basico .sub-bar,
-body.modo-basico .hist-bar,
 body.modo-basico #btn-notes,
 body.modo-basico .badge,
 body.modo-basico .polar-cell,
@@ -419,12 +415,18 @@ body.modo-basico .grid-cientifica button[data-val=","] {
   display: none !important;
 }
 
-/* Ocultar funciones científicas excepto %, ±, C y <- */
-body.modo-basico .grid-cientifica > :nth-child(-n+25):not(:has([data-val="%"])):not([data-val="±"]) {
+/* Mostrar historial y botón limpiar en Modo Básico */
+body.modo-basico .hist-bar {
+  display: flex !important;
+  margin-bottom: 6px;
+}
+
+/* Ocultar funciones científicas excepto %, ±, (, ), C y <- */
+body.modo-basico .grid-cientifica > :nth-child(-n+25):not(:has([data-val="%"])):not(:has([data-val="("])):not(:has([data-val="±"])) {
   display: none !important;
 }
 
-/* Mostrar % dentro de la celda dividida de fila 1 */
+/* Celda 5: mostrar solo % */
 body.modo-basico .grid-cientifica > :nth-child(5) {
   display: flex !important;
 }
@@ -432,15 +434,25 @@ body.modo-basico .grid-cientifica > :nth-child(5) button[data-val="abs("] {
   display: none !important;
 }
 
-/* Pantalla básica más grande + resultado en tiempo real abajo */
+/* Celda 23: mostrar ± */
+body.modo-basico .grid-cientifica > :nth-child(23) {
+  display: flex !important;
+}
+
+/* Celda 25: mostrar ( y ) */
+body.modo-basico .grid-cientifica > :nth-child(25) {
+  display: flex !important;
+}
+
+/* Pantalla básica más amplia */
 body.modo-basico .display-wrapper {
   background: #181825;
   border: 1px solid #313244;
   border-radius: 12px;
-  padding: 10px 14px;
-  margin-bottom: 12px;
-  min-height: 112px;
-  justify-content: space-between;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  min-height: 92px;
+  justify-content: center;
 }
 
 body.modo-basico #pantalla-cientifica {
@@ -449,16 +461,6 @@ body.modo-basico #pantalla-cientifica {
   padding: 0 !important;
   margin: 0 !important;
   font-size: 2rem !important;
-}
-
-body.modo-basico .preview-basica {
-  display: block;
-  text-align: right;
-  font-size: 1.25rem;
-  color: #a6e3a1;
-  min-height: 1.5rem;
-  font-weight: 600;
-  opacity: 0.9;
 }
 
 /* Cuadrícula de 4 columnas anchas y botones menos altos */
@@ -470,15 +472,20 @@ body.modo-basico .grid-cientifica {
 }
 
 body.modo-basico .grid-cientifica button {
-  font-size: 1.2rem !important;
+  font-size: 1.15rem !important;
   padding: 0 !important;
   height: 100% !important;
 }
 
-/* Orden exacto de las 5 filas de calculadora básica */
+/* Orden exacto de las 5 filas de calculadora básica:
+   Fila 1: C | <- | ( ) | ÷
+   Fila 2: 7 | 8  | 9   | ×
+   Fila 3: 4 | 5  | 6   | -
+   Fila 4: 1 | 2  | 3   | +
+   Fila 5: ± | 0  | .   | =  (y % accesible arriba o junto a ±) */
 body.modo-basico button[data-val="C"]   { order: 1; }
 body.modo-basico button[data-val="DEL"] { order: 2; }
-body.modo-basico .grid-cientifica > :nth-child(5) { order: 3; }
+body.modo-basico .grid-cientifica > :nth-child(25) { order: 3; }
 body.modo-basico button[data-val="÷"]   { order: 4; }
 
 body.modo-basico button[data-val="7"]   { order: 5; }
@@ -496,7 +503,8 @@ body.modo-basico button[data-val="2"]   { order: 14; }
 body.modo-basico button[data-val="3"]   { order: 15; }
 body.modo-basico button[data-val="+"]   { order: 16; }
 
-body.modo-basico button[data-val="±"]   { order: 17; }
+body.modo-basico .grid-cientifica > :nth-child(23) { order: 17; }
 body.modo-basico button[data-val="0"]   { order: 18; }
 body.modo-basico button[data-val="."]   { order: 19; }
 body.modo-basico button[data-val="="]   { order: 20; }
+body.modo-basico .grid-cientifica > :nth-child(5)  { display: none !important; }
