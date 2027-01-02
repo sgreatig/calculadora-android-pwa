@@ -404,6 +404,15 @@ button:active { opacity: 0.75; }
   flex-direction: column;
 }
 
+/* Blindar botón = contra menú contextual / selección de texto de Chrome Android */
+#btn-igual {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  touch-action: none !important;
+}
+
+/* Ocultar todo lo científico/avanzado en Modo Básico */
 body.modo-basico nav,
 body.modo-basico .tabs,
 body.modo-basico .si-bar,
@@ -411,36 +420,21 @@ body.modo-basico .sub-bar,
 body.modo-basico #btn-notes,
 body.modo-basico .badge,
 body.modo-basico .polar-cell,
-body.modo-basico .grid-cientifica button[data-val=","] {
+body.modo-basico .pct-abs-cell,
+body.modo-basico .grid-cientifica button[data-val=","],
+body.modo-basico .grid-cientifica > :nth-child(-n+25):not(.cell-pm):not(.cell-par) {
   display: none !important;
 }
 
-/* Mostrar historial y botón limpiar en Modo Básico */
+/* Mostrar historial desplegable + botón limpiar en Modo Básico */
 body.modo-basico .hist-bar {
   display: flex !important;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
-/* Ocultar funciones científicas excepto %, ±, (, ), C y <- */
-body.modo-basico .grid-cientifica > :nth-child(-n+25):not(:has([data-val="%"])):not(:has([data-val="("])):not(:has([data-val="±"])) {
-  display: none !important;
-}
-
-/* Celda 5: mostrar solo % */
-body.modo-basico .pct-abs-cell {
-  display: flex !important;
-}
-body.modo-basico .pct-abs-cell button[data-val="abs("] {
-  display: none !important;
-}
-
-/* Celda 23: mostrar ± */
-body.modo-basico .grid-cientifica > :nth-child(23) {
-  display: flex !important;
-}
-
-/* Celda 25: mostrar ( y ) */
-body.modo-basico .grid-cientifica > :nth-child(25) {
+/* Mostrar celdas de ± y paréntesis ( ) */
+body.modo-basico .cell-pm,
+body.modo-basico .cell-par {
   display: flex !important;
 }
 
@@ -449,9 +443,9 @@ body.modo-basico .display-wrapper {
   background: #181825;
   border: 1px solid #313244;
   border-radius: 12px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   margin-bottom: 10px;
-  min-height: 92px;
+  min-height: 96px;
   justify-content: center;
 }
 
@@ -460,10 +454,10 @@ body.modo-basico #pantalla-cientifica {
   background: transparent !important;
   padding: 0 !important;
   margin: 0 !important;
-  font-size: 2rem !important;
+  font-size: 2.1rem !important;
 }
 
-/* Cuadrícula de 4 columnas anchas y botones menos altos */
+/* Cuadrícula de 4 columnas anchas y botones menos altos (5 filas exactas) */
 body.modo-basico .grid-cientifica {
   grid-template-columns: repeat(4, 1fr) !important;
   grid-template-rows: repeat(5, minmax(46px, 54px)) !important;
@@ -477,15 +471,15 @@ body.modo-basico .grid-cientifica button {
   height: 100% !important;
 }
 
-/* Orden exacto de las 5 filas de calculadora básica:
-   Fila 1: C | <- | ( ) | ÷
-   Fila 2: 7 | 8  | 9   | ×
-   Fila 3: 4 | 5  | 6   | -
-   Fila 4: 1 | 2  | 3   | +
-   Fila 5: ± | 0  | .   | =  (y % accesible arriba o junto a ±) */
+/* Orden exacto de las 20 celdas (5 filas x 4 columnas):
+   Fila 1: C  | <- | ( ) | ÷
+   Fila 2: 7  | 8  |  9  | ×
+   Fila 3: 4  | 5  |  6  | -
+   Fila 4: 1  | 2  |  3  | +
+   Fila 5: ±  | 0  |  .  | =  */
 body.modo-basico button[data-val="C"]   { order: 1; }
 body.modo-basico button[data-val="DEL"] { order: 2; }
-body.modo-basico .grid-cientifica > :nth-child(25) { order: 3; }
+body.modo-basico .cell-par              { order: 3; }
 body.modo-basico button[data-val="÷"]   { order: 4; }
 
 body.modo-basico button[data-val="7"]   { order: 5; }
@@ -503,8 +497,7 @@ body.modo-basico button[data-val="2"]   { order: 14; }
 body.modo-basico button[data-val="3"]   { order: 15; }
 body.modo-basico button[data-val="+"]   { order: 16; }
 
-body.modo-basico .grid-cientifica > :nth-child(23) { order: 17; }
+body.modo-basico .cell-pm               { order: 17; }
 body.modo-basico button[data-val="0"]   { order: 18; }
 body.modo-basico button[data-val="."]   { order: 19; }
-body.modo-basico button[data-val="="]   { order: 20; }
-body.modo-basico .pct-abs-cell  { display: none !important; }
+body.modo-basico #btn-igual             { order: 20; }
