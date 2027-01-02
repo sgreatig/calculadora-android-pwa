@@ -1014,3 +1014,13 @@ botonesIgualTodos.forEach((btnEq) => {
     }
   }, true);
 });
+
+// ================= QUICK STUDY FORMULA SHEET (📄) =================
+document.addEventListener("click", (e) => {
+  if (e.target && e.target.closest("#btn-notes")) {
+    document.getElementById("notes-overlay")?.classList.remove("hidden");
+  }
+  if (e.target && e.target.closest("#btn-notes-close")) {
+    document.getElementById("notes-overlay")?.classList.add("hidden");
+  }
+});

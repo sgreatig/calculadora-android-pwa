@@ -587,3 +587,52 @@ html body.modo-basico #hist-drawer-sci {
   -webkit-touch-callout: none !important;
   touch-action: none !important;
 }
+
+/* === QUICK STUDY FORMULA SHEET OVERLAY === */
+.notes-overlay {
+  position: fixed;
+  inset: 0;
+  background: #f8fafc;
+  color: #1e293b;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  overflow-y: auto;
+}
+.notes-overlay.hidden {
+  display: none !important;
+}
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+.notes-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.note-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.note-card h4 {
+  margin: 0 0 5px 0;
+  color: #1d4ed8;
+  font-size: 0.88rem;
+}
+.note-card p {
+  margin: 2px 0;
+}

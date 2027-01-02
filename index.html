@@ -7,7 +7,7 @@
   <title>Calc Ingeniería & Lógica Digital — HADASA</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="style.css?v=30" />
+  <link rel="stylesheet" href="style.css?v=31" />
 </head>
 <body>
   <div class="app-container">
@@ -286,7 +286,38 @@
     </section>
   </div>
 
-  <script src="app.js?v=30"></script>
-  <script src="i18n.js?v=30"></script>
+    <!-- Quick Study Formula Sheet Overlay -->
+  <div id="notes-overlay" class="notes-overlay hidden">
+    <div class="notes-header">
+      <span id="notes-title">📘 Engineering &amp; Logic Formula Sheet</span>
+      <button id="btn-notes-close" type="button" class="btn-lang">✕</button>
+    </div>
+    <div class="notes-body">
+      <div class="note-card">
+        <h4>1. Trigonometric Identities &amp; Phasors</h4>
+        <p>• sin²(θ) + cos²(θ) = 1 &nbsp;|&nbsp; tan(θ) = sin(θ)/cos(θ)</p>
+        <p>• Rectangular → Polar: Z = √(x² + y²), &nbsp;θ = tan⁻¹(y/x)</p>
+        <p>• Polar → Rectangular: x = Z·cos(θ), &nbsp;y = Z·sin(θ)</p>
+      </div>
+      <div class="note-card">
+        <h4>2. Boolean Algebra &amp; De Morgan's Laws</h4>
+        <p>• (A · B)' = A' + B' &nbsp;&nbsp;|&nbsp;&nbsp; (A + B)' = A' · B'</p>
+        <p>• Absorption: A + A·B = A &nbsp;&nbsp;|&nbsp;&nbsp; A · (A + B) = A</p>
+        <p>• XOR: A ⊕ B = A'·B + A·B'</p>
+      </div>
+      <div class="note-card">
+        <h4>3. Electrical Laws &amp; SI Prefixes</h4>
+        <p>• V = I · R &nbsp;|&nbsp; P = V · I = I² · R &nbsp;|&nbsp; f = 1 / T</p>
+        <p>• p (10⁻¹²) · n (10⁻⁹) · µ (10⁻⁶) · m (10⁻³) · k (10³) · M (10⁶) · G (10⁹)</p>
+      </div>
+      <div class="note-card">
+        <h4>4. Combinatorics &amp; Exact Fractions</h4>
+        <p>• nCr = n! / [r! · (n − r)!] &nbsp;&nbsp;|&nbsp;&nbsp; nPr = n! / (n − r)!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=31"></script>
+  <script src="i18n.js?v=31"></script>
 </body>
 </html>
