@@ -364,6 +364,7 @@ function evaluarCientifica(exprRaw) {
       .replace(/\bANS\b/g, `(${ultimoAns})`)
       .replace(/eˣ\(/g, "Math.exp(")
       .replace(/10ˣ\(/g, "pow10(")
+      .replace(/×10\^(-?\d+)/g, "*(1e$1)")
       .replace(/\^/g, "**")
       .replace(/×/g, "*")
       .replace(/÷/g, "/")
@@ -411,7 +412,7 @@ function evaluarCientifica(exprRaw) {
       if (!Number.isFinite(res)) return "Error matemático";
       const fConv = decimalAFraccion(res);
       if (fConv && fConv.den > 1) ultimoEstadoSD = { frac: fConv, paso: 0 };
-      return String(Number(res.toFixed(8)));
+      return String(Number(res.toPrecision(12)));
     }
     return String(res);
   } catch (e) {
@@ -878,16 +879,18 @@ if ("serviceWorker" in navigator) {
 }
 
 // ================= GESTOR DE HISTORIAL DESPLEGABLE (SCI / BOOL / BASE) =================
-const historiales = { sci: [], bool: [], base: [] };
+const historiales = { sci: [], basic: [], bool: [], base: [] };
+function obtenerBucketSci() { return document.body.classList.contains("modo-basico") ? "basic" : "sci"; }
 
 function refrescarHistorialUI(tipo) {
+  const bucket = tipo === "sci" ? obtenerBucketSci() : tipo;
   const lista = document.getElementById(`hist-list-${tipo}`);
   const btn = document.querySelector(`.btn-hist-toggle[data-hist="${tipo}"]`);
   const drawer = document.getElementById(`hist-drawer-${tipo}`);
   if (!lista || !btn || !drawer) return;
 
   lista.innerHTML = "";
-  historiales[tipo].forEach(item => {
+  historiales[bucket].forEach(item => {
     const li = document.createElement("li");
     li.textContent = item.label;
     li.addEventListener("click", () => {
@@ -919,11 +922,12 @@ function refrescarHistorialUI(tipo) {
   const esEn = document.getElementById("btn-lang")?.textContent === "ES";
   const tit = esEn ? "History" : "Historial";
   const flecha = drawer.classList.contains("hidden") ? "▼" : "▲";
-  btn.textContent = `🕒 ${tit} (${historiales[tipo].length}) ${flecha}`;
+  btn.textContent = `🕒 ${tit} (${historiales[bucket].length}) ${flecha}`;
 }
 
 function agregarHistorial(tipo, label, payload) {
-  historiales[tipo].unshift({ label, payload });
+  const bucket = tipo === "sci" ? obtenerBucketSci() : tipo;
+  historiales[bucket].unshift({ label, payload });
   refrescarHistorialUI(tipo);
 }
 
@@ -938,7 +942,8 @@ document.querySelectorAll(".btn-hist-toggle").forEach(btn => {
 document.querySelectorAll(".btn-hist-clear").forEach(btn => {
   btn.addEventListener("click", () => {
     const tipo = btn.dataset.hist;
-    historiales[tipo] = [];
+    const bucket = tipo === "sci" ? obtenerBucketSci() : tipo;
+    historiales[bucket] = [];
     refrescarHistorialUI(tipo);
   });
 });
@@ -998,6 +1003,7 @@ botonesIgualTodos.forEach((btnEq) => {
           ? '<span style="color:#4ade80; font-weight:700;">Calc HADASA</span>'
           : h1.dataset.fullHtml;
       }
+      if (typeof refrescarHistorialUI === "function") refrescarHistorialUI("sci");
       if (navigator.vibrate) navigator.vibrate(80);
     }, 1000);
   };
