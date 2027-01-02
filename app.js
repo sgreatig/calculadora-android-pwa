@@ -1030,7 +1030,7 @@ document.addEventListener("click", (e) => {
 const slidesBanner = [
   {
     title: 'HADASA · ENGINEERING &amp; LOGIC',
-    sub: 'Hub for Agile Data &amp; Software Applications · hadasapps.com',
+    sub: '<strong style="color:#60a5fa;">H</strong>ub for <strong style="color:#60a5fa;">A</strong>gile <strong style="color:#4ade80;">D</strong>ata <strong style="color:#4ade80;">&amp;</strong> <strong style="color:#ffe135;">S</strong>oftware <strong style="color:#ffe135;">A</strong>pplications',
     href: 'https://hadasapps.com'
   },
   {
