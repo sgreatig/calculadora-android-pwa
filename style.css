@@ -555,3 +555,35 @@ html body.modo-basico .expr-basica {
   -webkit-touch-callout: none !important;
   touch-action: none !important;
 }
+
+/* === BASIC MODE: ALWAYS-OPEN HISTORY, NO SI BAR, & 3x '=' HOLD (?v=30) === */
+html body.modo-basico div:has(> button[data-val="×10^3"]),
+html body.modo-basico div:has(> button[data-val="×10^-3"]) {
+  display: none !important;
+}
+
+/* Push display slightly down and keep history drawer permanently visible without toggle button */
+html body.modo-basico .display-wrapper {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+html body.modo-basico .hist-bar {
+  display: none !important;
+}
+
+html body.modo-basico #hist-drawer-sci {
+  display: block !important;
+  max-height: 115px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+#btn-igual, #btn-igual *,
+#btn-eval-bool, #btn-eval-bool *,
+#btn-bases-calc, #btn-bases-calc * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  touch-action: none !important;
+}

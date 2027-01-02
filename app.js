@@ -959,45 +959,58 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// ================= HUEVO DE PASCUA: MODO BÁSICO AL MANTENER PRESIONADO "=" =================
-const btnIgual = document.querySelector('#tab-cientifica button[data-val="="]');
-let timerModoBasico = null;
-let bloqueoClickIgual = false;
+// ================= HUEVO DE PASCUA: MODO BÁSICO EN LOS 3 BOTONES "=" =================
+let ultimaTabAntesDeBasico = "tab-cientifica";
+const botonesIgualTodos = [
+  document.getElementById("btn-igual"),
+  document.getElementById("btn-eval-bool"),
+  document.getElementById("btn-bases-calc")
+].filter(Boolean);
 
-if (btnIgual) {
-  const iniciarHoldIgual = () => {
-    bloqueoClickIgual = false;
-    clearTimeout(timerModoBasico);
-    timerModoBasico = setTimeout(() => {
-      bloqueoClickIgual = true;
-      const esBasico = document.body.classList.toggle("modo-basico");
+botonesIgualTodos.forEach((btnEq) => {
+  let timerHold = null;
+  let bloqueoClick = false;
+
+  btnEq.addEventListener("contextmenu", (e) => e.preventDefault());
+  btnEq.addEventListener("selectstart", (e) => e.preventDefault());
+
+  const iniciarHold = () => {
+    bloqueoClick = false;
+    clearTimeout(timerHold);
+    timerHold = setTimeout(() => {
+      bloqueoClick = true;
+      const entrandoABasico = !document.body.classList.contains("modo-basico");
+      if (entrandoABasico) {
+        const tabActiva = document.querySelector(".tab-btn.active");
+        if (tabActiva && tabActiva.dataset.tab) {
+          ultimaTabAntesDeBasico = tabActiva.dataset.tab;
+        }
+        document.body.classList.add("modo-basico");
+        document.querySelector('[data-tab="tab-cientifica"]')?.click();
+      } else {
+        document.body.classList.remove("modo-basico");
+        document.querySelector(`[data-tab="${ultimaTabAntesDeBasico}"]`)?.click();
+      }
       const h1 = document.getElementById("app-title");
       if (h1) {
         if (!h1.dataset.fullTitle) h1.dataset.fullTitle = h1.textContent;
-        h1.textContent = esBasico ? "Calc HADASA" : h1.dataset.fullTitle;
+        h1.textContent = entrandoABasico ? "Calc HADASA" : h1.dataset.fullTitle;
       }
       if (navigator.vibrate) navigator.vibrate(80);
-      // Asegurar que estamos en la pestaña principal al alternar
-      document.querySelector('[data-tab="tab-cientifica"]')?.click();
-    }, 1800);
+    }, 1000);
   };
 
-  const cancelarHoldIgual = () => {
-    clearTimeout(timerModoBasico);
-  };
+  const cancelarHold = () => clearTimeout(timerHold);
 
-  btnIgual.addEventListener("pointerdown", iniciarHoldIgual);
-  btnIgual.addEventListener("pointerup", cancelarHoldIgual);
-  btnIgual.addEventListener("pointerleave", cancelarHoldIgual);
-  btnIgual.addEventListener("pointercancel", cancelarHoldIgual);
+  btnEq.addEventListener("pointerdown", iniciarHold);
+  btnEq.addEventListener("pointerup", cancelarHold);
+  btnEq.addEventListener("pointerleave", cancelarHold);
+  btnEq.addEventListener("pointercancel", cancelarHold);
 
-  // Interceptar el clic normal en fase de captura si se disparó el cambio de modo
-  btnIgual.addEventListener("click", (e) => {
-    if (bloqueoClickIgual) {
+  btnEq.addEventListener("click", (e) => {
+    if (bloqueoClick) {
       e.stopImmediatePropagation();
-      bloqueoClickIgual = false;
+      bloqueoClick = false;
     }
   }, true);
-}
-
-document.getElementById("btn-igual")?.addEventListener("selectstart", (e) => e.preventDefault());
+});
