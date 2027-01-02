@@ -517,3 +517,41 @@ html body.modo-basico .expr-basica {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* === FINAL BASIC MODE & TOUCH CALLOUT FIX (?v=29) === */
+html body.modo-basico .grid-si,
+html body.modo-basico .prefijos-si,
+html body.modo-basico .si-bar,
+html body.modo-basico [class*="si-"] {
+  display: none !important;
+}
+
+html body.modo-basico .cell-pm {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.expr-basica {
+  display: none;
+}
+
+html body.modo-basico .expr-basica {
+  display: block;
+  text-align: right;
+  font-size: 1.05rem;
+  color: #94e2d5;
+  min-height: 1.35rem;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#btn-igual, #btn-igual * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  touch-action: none !important;
+}

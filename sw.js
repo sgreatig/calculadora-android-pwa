@@ -1,4 +1,4 @@
-const CACHE_NAME = "calc-ing-v32";
+const CACHE_NAME = "calc-ing-v33";
 const ASSETS = [
   "./",
   "./index.html",

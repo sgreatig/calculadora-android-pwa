@@ -999,3 +999,5 @@ if (btnIgual) {
     }
   }, true);
 }
+
+document.getElementById("btn-igual")?.addEventListener("selectstart", (e) => e.preventDefault());
