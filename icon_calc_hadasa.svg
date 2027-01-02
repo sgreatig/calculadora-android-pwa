@@ -6,6 +6,7 @@
     <linearGradient id="bB" gradientUnits="userSpaceOnUse" x1="145" y1="100" x2="235" y2="200">
       <stop offset="0%" stop-color="#93c5fd"/><stop offset="50%" stop-color="#2563eb"/><stop offset="100%" stop-color="#172554"/>
     </linearGradient>
+<linearGradient id="bOut" gradientUnits="userSpaceOnUse" x1="298" y1="144" x2="352" y2="155"><stop offset="0%" stop-color="#2563eb"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#93c5fd"/></linearGradient>
   </defs>
   <rect width="512" height="512" rx="108" fill="#11111b"/>
 
@@ -14,7 +15,7 @@
 
   <!-- Pantalla superior con la compuerta HADASA adentro -->
   <rect x="114" y="64" width="284" height="172" rx="22" fill="#0b0b12" stroke="#313244" stroke-width="4"/>
-  <rect x="298" y="144" width="54" height="11" rx="5" fill="url(#bB)"/>
+  <rect x="298" y="144" width="54" height="11" rx="5" fill="url(#bOut)"/>
   <path d="M 196 88 L 242 88 A 62 62 0 0 1 242 212 L 196 212 Z" fill="#11111b" stroke="url(#gB)" stroke-width="12"/>
   <rect x="190" y="112" width="12" height="76" rx="6" fill="url(#bB)"/>
   <rect x="155" y="116" width="82" height="11" rx="5" fill="url(#bB)"/>

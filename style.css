@@ -374,3 +374,19 @@ button:active { opacity: 0.75; }
   background: #1B4D3E;
   color: #ffffff;
 }
+
+/* Teclado propio para pestaña Bases y Bits */
+.grid-bases-keys {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.grid-bases-keys button {
+  padding: 7px 0;
+  font-size: 0.9rem;
+}
+.grid-bases-keys button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}

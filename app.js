@@ -119,6 +119,17 @@ if (btnSD) {
     if (!limpio || limpio.startsWith("Error")) return;
 
     if (!ultimoEstadoSD) {
+      const numEnt = Number(limpio);
+      if (Number.isInteger(numEnt) && Math.abs(numEnt) >= 4 && Math.abs(numEnt) <= 1e12) {
+        const factStr = factorizarPrimos(numEnt);
+        if (factStr) {
+          const signo = numEnt < 0 ? "-" : "";
+          expresion = `${signo}${factStr}`;
+          esResultado = true;
+          pantalla.value = expresion;
+          return;
+        }
+      }
       const f = parsearTextoAFraccion(limpio);
       if (!f || f.den === 1) return;
       const esDecimalActual = !limpio.includes("/") && !limpio.includes("⌟");
@@ -247,6 +258,38 @@ function factorial(n) {
   return r;
 }
 
+function nCr(n, r) {
+  if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) throw new Error("nCr inválido");
+  r = Math.min(r, n - r);
+  let res = 1;
+  for (let i = 1; i <= r; i++) res = (res * (n - i + 1)) / i;
+  return Math.round(res);
+}
+
+function nPr(n, r) {
+  if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) throw new Error("nPr inválido");
+  let res = 1;
+  for (let i = 0; i < r; i++) res *= (n - i);
+  return res;
+}
+
+function factorizarPrimos(n) {
+  n = Math.abs(Math.trunc(n));
+  if (n < 2) return null;
+  const sup = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+  const aSup = k => String(k).split("").map(c => sup[c]).join("");
+  const partes = [];
+  let d = 2, temp = n;
+  while (d * d <= temp) {
+    let cnt = 0;
+    while (temp % d === 0) { temp /= d; cnt++; }
+    if (cnt > 0) partes.push(cnt > 1 ? `${d}${aSup(cnt)}` : `${d}`);
+    d = d === 2 ? 3 : d + 2;
+  }
+  if (temp > 1) partes.push(`${temp}`);
+  return partes.length > 1 || partes[0].includes("⁰") || partes[0].includes("²") || partes[0].includes("³") || partes[0].includes("⁴") ? partes.join(" × ") : null;
+}
+
 function raizN(indice, valor) {
   if (indice === 0) throw new Error("Índice 0 no válido");
   if (valor < 0) {
@@ -304,14 +347,17 @@ function evaluarCientifica(exprRaw) {
       .replace(/∛\(/g, "cbrt(")
       .replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*\(([^()]+)\)/g, "raizN($1, $2)")
       .replace(/(\([^()]+\)|\d+(?:\.\d+)?)\s*ˣ√\s*(-?\d+(?:\.\d+)?)/g, "raizN($1, $2)")
-      .replace(/√\(/g, "Math.sqrt(");
+      .replace(/√\(/g, "Math.sqrt(")
+      .replace(/abs\(/g, "Math.abs(")
+      .replace(/(\([^()]+\)|\d+)\s*nCr\s*(\([^()]+\)|\d+)/g, "nCr($1, $2)")
+      .replace(/(\([^()]+\)|\d+)\s*nPr\s*(\([^()]+\)|\d+)/g, "nPr($1, $2)");
 
     expr = expr.replace(/(\d+)!/g, "factorial($1)");
     expr = expr.replace(/(\([^()]+\))!/g, "factorial$1");
     expr = expr.replace(/(\d+(?:\.\d+)?|\))%(?!\s*(?:\d|\.|\(|[A-Za-z_]))/g, "($1/100)");
-    expr = expr.replace(/(\d)(\(|Math\.PI|Math\.E|Math\.exp|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
+    expr = expr.replace(/(\d)(\(|Math\.PI|Math\.E|Math\.exp|Math\.abs|nCr|nPr|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
     expr = expr.replace(/(\))(\d|\(|Math\.PI|Math\.E|Math\.exp|pow10)/g, "$1*$2");
-    expr = expr.replace(/(Math\.PI|Math\.E)(\d|\(|Math\.PI|Math\.E|Math\.exp|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
+    expr = expr.replace(/(Math\.PI|Math\.E)(\d|\(|Math\.PI|Math\.E|Math\.exp|Math\.abs|nCr|nPr|pow10|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln)/g, "$1*$2");
 
     const sin = x => Math.sin(modoRadianes ? x : x * Math.PI / 180);
     const cos = x => Math.cos(modoRadianes ? x : x * Math.PI / 180);
@@ -325,10 +371,10 @@ function evaluarCientifica(exprRaw) {
     const pow10 = x => Math.pow(10, x);
 
     const fn = new Function(
-      "sin", "cos", "tan", "asin", "acos", "atan", "log", "ln", "cbrt", "pow10", "raizN", "factorial", "rectAPolar", "polarARect",
+      "sin", "cos", "tan", "asin", "acos", "atan", "log", "ln", "cbrt", "pow10", "raizN", "factorial", "nCr", "nPr", "rectAPolar", "polarARect",
       `return (${expr});`
     );
-    const res = fn(sin, cos, tan, asin, acos, atan, log, ln, cbrt, pow10, raizN, factorial, rectAPolar, polarARect);
+    const res = fn(sin, cos, tan, asin, acos, atan, log, ln, cbrt, pow10, raizN, factorial, nCr, nPr, rectAPolar, polarARect);
 
     if (typeof res === "string") return res;
     if (typeof res === "number") {
@@ -343,8 +389,8 @@ function evaluarCientifica(exprRaw) {
   }
 }
 
-const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "log(", "ln(", "eˣ(", "10ˣ(", "R→P(", "P→R("]);
-const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√(", "ˣ√", "%", "!", "⌟"]);
+const envolventes = new Set(["sin(", "cos(", "tan(", "sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "√(", "∛(", "log(", "ln(", "eˣ(", "10ˣ(", "R→P(", "P→R(", "abs("]);
+const opsCont = new Set(["+", "-", "×", "÷", "^", "ˣ√(", "ˣ√", "%", "!", "⌟", "nCr", "nPr"]);
 
 document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -358,7 +404,7 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
     } else if (val === "DEL") {
       esResultado = false;
       ultimoEstadoSD = null;
-      const tokens = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "R→P(", "P→R(", "eˣ(", "10ˣ(", "sin(", "cos(", "tan(", "log(", "ln(", "√(", "∛(", "ˣ√(", "ˣ√", "×10^-", "×10^", "*10^-", "ANS"];
+      const tokens = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "R→P(", "P→R(", "eˣ(", "10ˣ(", "sin(", "cos(", "tan(", "log(", "ln(", "√(", "∛(", "ˣ√(", "ˣ√", "×10^-", "×10^", "*10^-", "ANS", "abs(", "nCr", "nPr"];
       const match = tokens.find(t => expresion.endsWith(t));
       expresion = match ? expresion.slice(0, -match.length) : expresion.slice(0, -1);
     } else if (val === "=") {
@@ -708,11 +754,63 @@ function calcularBases(omitirHist = false) {
   document.getElementById("res-bin").textContent = "0b" + res.toString(2);
   document.getElementById("res-hex").textContent = "0x" + res.toString(16).toUpperCase();
   document.getElementById("res-oct").textContent = "0o" + res.toString(8);
+  const decStr = res.toString(10);
+  expresion = decStr;
+  ultimoAns = decStr;
+  esResultado = true;
+  ultimoEstadoSD = null;
+  if (pantalla) pantalla.value = expresion;
   if (!omitirHist) {
     const noms = {10: "DEC", 2: "BIN", 16: "HEX", 8: "OCT"};
     agregarHistorial("base", `${v1}(${noms[base1]}) ${opBase} ${v2}(${noms[base2]}) = DEC ${res.toString(10)} | HEX ${res.toString(16).toUpperCase()}`, {v1, base1, opBase, v2, base2});
   }
 }
+
+let campoBaseActivo = "base-val1";
+["base-val1", "base-val2"].forEach(id => {
+  const inp = document.getElementById(id);
+  if (inp) {
+    inp.addEventListener("focus", () => {
+      campoBaseActivo = id;
+      actualizarTecladoBases();
+    });
+  }
+});
+
+function actualizarTecladoBases() {
+  const baseActiva = campoBaseActivo === "base-val1" ? base1 : base2;
+  const validos = "0123456789ABCDEF".slice(0, baseActiva);
+  document.querySelectorAll("#bases-keypad .base-key").forEach(btn => {
+    btn.disabled = !validos.includes(btn.dataset.bkey);
+  });
+}
+
+document.querySelectorAll("#base1-radios .rad-btn, #base2-radios .rad-btn").forEach(b => {
+  b.addEventListener("click", () => setTimeout(actualizarTecladoBases, 0));
+});
+
+document.querySelectorAll("#bases-keypad .base-key").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const inp = document.getElementById(campoBaseActivo);
+    if (!inp || btn.disabled) return;
+    if (campoBaseActivo === "base-val2" && inp.value === "0") inp.value = "";
+    inp.value += btn.dataset.bkey;
+  });
+});
+
+document.querySelectorAll("#bases-keypad .base-key-act").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const inp = document.getElementById(campoBaseActivo);
+    if (!inp) return;
+    if (btn.dataset.bact === "DEL") {
+      inp.value = inp.value.slice(0, -1);
+    } else {
+      inp.value = campoBaseActivo === "base-val2" ? "0" : "";
+    }
+  });
+});
+
+actualizarTecladoBases();
 
 document.getElementById("btn-bases-calc").addEventListener("click", () => calcularBases(false));
 document.getElementById("btn-bases-clear").addEventListener("click", () => {

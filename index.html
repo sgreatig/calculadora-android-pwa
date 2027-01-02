@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#1e1e2e" />
   <title>Calc Ingeniería & Lógica Digital — HADASA</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,7 +14,7 @@
     <header class="app-header">
       <h1>Calc Ingeniería & Lógica</h1>
       <div>
-        <button id="btn-lang" class="badge" style="border:1px solid #89b4fa;cursor:pointer;margin-right:6px;">EN</button><span class="badge">v2.2</span>
+        <button id="btn-lang" class="badge" style="border:1px solid #89b4fa;cursor:pointer;margin-right:6px;">EN</button><span class="badge">v2.3</span>
       </div>
     </header>
 
@@ -65,7 +66,10 @@
         <button class="btn-fn compact" data-val="cos⁻¹(">cos⁻¹(</button>
         <button class="btn-fn compact" data-val="tan⁻¹(">tan⁻¹(</button>
         <button class="btn-fn compact" data-val="ln(">ln(</button>
-        <button class="btn-danger compact" data-val="DEL">←</button>
+        <div class="split-par">
+          <button class="btn-fn compact" data-val="nCr">nCr</button>
+          <button class="btn-fn compact" data-val="nPr">nPr</button>
+        </div>
 
         <button class="btn-fn compact" data-val="√(">√(</button>
         <button class="btn-fn compact" data-val="∛(">∛(</button>
@@ -96,19 +100,25 @@
         <button class="btn-num" data-val="8">8</button>
         <button class="btn-num" data-val="9">9</button>
         <button class="btn-op" data-val="÷">÷</button>
-        <button class="btn-fn" data-val="%">%</button>
+        <div class="split-par">
+          <button class="btn-fn compact" data-val="abs(">|x|</button>
+          <button class="btn-fn compact" data-val="%">%</button>
+        </div>
 
         <button class="btn-num" data-val="4">4</button>
         <button class="btn-num" data-val="5">5</button>
         <button class="btn-num" data-val="6">6</button>
         <button class="btn-op" data-val="×">×</button>
-        <button class="btn-fn" data-val="R→P(">R→P(</button>
+        <div class="split-par">
+          <button class="btn-fn compact" data-val="R→P(">R→P(</button>
+          <button class="btn-fn compact" data-val="P→R(">P→R(</button>
+        </div>
 
         <button class="btn-num" data-val="1">1</button>
         <button class="btn-num" data-val="2">2</button>
         <button class="btn-num" data-val="3">3</button>
         <button class="btn-op" data-val="-">-</button>
-        <button class="btn-fn" data-val="P→R(">P→R(</button>
+        <button class="btn-danger" data-val="DEL">←</button>
 
         <button class="btn-num" data-val="0">0</button>
         <button class="btn-num" data-val=".">.</button>
@@ -206,6 +216,27 @@
           <button class="rad-btn" data-base="16">HEX</button>
           <button class="rad-btn" data-base="8">OCT</button>
         </div>
+      </div>
+
+            <div class="grid-bases-keys" id="bases-keypad">
+        <button type="button" class="btn-fn base-key" data-bkey="A">A</button>
+        <button type="button" class="btn-fn base-key" data-bkey="B">B</button>
+        <button type="button" class="btn-fn base-key" data-bkey="C">C</button>
+        <button type="button" class="btn-fn base-key" data-bkey="D">D</button>
+        <button type="button" class="btn-fn base-key" data-bkey="E">E</button>
+        <button type="button" class="btn-fn base-key" data-bkey="F">F</button>
+        <button type="button" class="btn-num base-key" data-bkey="7">7</button>
+        <button type="button" class="btn-num base-key" data-bkey="8">8</button>
+        <button type="button" class="btn-num base-key" data-bkey="9">9</button>
+        <button type="button" class="btn-num base-key" data-bkey="4">4</button>
+        <button type="button" class="btn-num base-key" data-bkey="5">5</button>
+        <button type="button" class="btn-num base-key" data-bkey="6">6</button>
+        <button type="button" class="btn-num base-key" data-bkey="1">1</button>
+        <button type="button" class="btn-num base-key" data-bkey="2">2</button>
+        <button type="button" class="btn-num base-key" data-bkey="3">3</button>
+        <button type="button" class="btn-num base-key" data-bkey="0">0</button>
+        <button type="button" class="btn-danger base-key-act" data-bact="DEL">←</button>
+        <button type="button" class="btn-danger base-key-act" data-bact="CLR">C</button>
       </div>
 
       <div class="actions-bases">
