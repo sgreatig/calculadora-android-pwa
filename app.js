@@ -927,3 +927,39 @@ document.addEventListener("click", (e) => {
     }
   }
 });
+
+// ================= HUEVO DE PASCUA: MODO BÁSICO AL MANTENER PRESIONADO "=" =================
+const btnIgual = document.querySelector('#tab-cientifica button[data-val="="]');
+let timerModoBasico = null;
+let bloqueoClickIgual = false;
+
+if (btnIgual) {
+  const iniciarHoldIgual = () => {
+    bloqueoClickIgual = false;
+    clearTimeout(timerModoBasico);
+    timerModoBasico = setTimeout(() => {
+      bloqueoClickIgual = true;
+      document.body.classList.toggle("modo-basico");
+      if (navigator.vibrate) navigator.vibrate(45);
+      // Asegurar que estamos en la pestaña principal al alternar
+      document.querySelector('[data-tab="tab-cientifica"]')?.click();
+    }, 1800);
+  };
+
+  const cancelarHoldIgual = () => {
+    clearTimeout(timerModoBasico);
+  };
+
+  btnIgual.addEventListener("pointerdown", iniciarHoldIgual);
+  btnIgual.addEventListener("pointerup", cancelarHoldIgual);
+  btnIgual.addEventListener("pointerleave", cancelarHoldIgual);
+  btnIgual.addEventListener("pointercancel", cancelarHoldIgual);
+
+  // Interceptar el clic normal en fase de captura si se disparó el cambio de modo
+  btnIgual.addEventListener("click", (e) => {
+    if (bloqueoClickIgual) {
+      e.stopImmediatePropagation();
+      bloqueoClickIgual = false;
+    }
+  }, true);
+}

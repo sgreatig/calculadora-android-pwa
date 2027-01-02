@@ -397,3 +397,25 @@ button:active { opacity: 0.75; }
   border-color: #89b4fa;
   box-shadow: 0 0 0 2px rgba(137, 180, 250, 0.35);
 }
+
+/* Modo Calculadora Básica Oculta (activado por pulsación larga en =) */
+body.modo-basico nav,
+body.modo-basico .tabs,
+body.modo-basico .si-bar,
+body.modo-basico .sub-bar,
+body.modo-basico .hist-bar,
+body.modo-basico #btn-notes,
+body.modo-basico .badge,
+body.modo-basico .grid-cientifica > :nth-child(-n+25),
+body.modo-basico .polar-cell {
+  display: none !important;
+}
+
+body.modo-basico .grid-cientifica {
+  grid-template-rows: repeat(4, 1fr) !important;
+}
+
+/* En modo básico, el 7 ocupa el espacio superior derecho libre o dejamos 4 filas limpias */
+body.modo-basico .grid-cientifica button[data-val="÷"] {
+  grid-column: 4 / 6;
+}
