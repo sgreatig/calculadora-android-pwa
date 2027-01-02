@@ -962,7 +962,12 @@ if (btnIgual) {
     clearTimeout(timerModoBasico);
     timerModoBasico = setTimeout(() => {
       bloqueoClickIgual = true;
-      document.body.classList.toggle("modo-basico");
+      const esBasico = document.body.classList.toggle("modo-basico");
+      const h1 = document.getElementById("app-title");
+      if (h1) {
+        if (!h1.dataset.fullTitle) h1.dataset.fullTitle = h1.textContent;
+        h1.textContent = esBasico ? "Calc HADASA" : h1.dataset.fullTitle;
+      }
       if (navigator.vibrate) navigator.vibrate(45);
       // Asegurar que estamos en la pestaña principal al alternar
       document.querySelector('[data-tab="tab-cientifica"]')?.click();
