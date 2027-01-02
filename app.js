@@ -1026,3 +1026,36 @@ document.addEventListener("click", (e) => {
     document.getElementById("notes-overlay")?.classList.add("hidden");
   }
 });
+// ================= BOTTOM BANNER ROTATION (HADASA LOGO PALETTE + FUTURE PROJECTS) =================
+const slidesBanner = [
+  {
+    title: 'HADASA · ENGINEERING &amp; LOGIC',
+    sub: 'Official Web Portfolio &amp; Software Studio · hadasapps.com',
+    href: 'https://hadasapps.com'
+  },
+  {
+    title: 'RFC WEB TOOL · BY HADASA',
+    sub: 'Business &amp; Co. Tax ID Calculator · hadasapps.com',
+    href: 'https://hadasapps.com'
+  }
+  // Future HADASA projects can be added right here!
+];
+let idxBanner = 0;
+function rotarBannerHadasa() {
+  const slot = document.getElementById("hadasa-ad-slot");
+  const tEl = document.getElementById("banner-slide-title");
+  const sEl = document.getElementById("banner-slide-sub");
+  if (!slot || !tEl || !sEl) return;
+  idxBanner = (idxBanner + 1) % slidesBanner.length;
+  const s = slidesBanner[idxBanner];
+  slot.style.opacity = "0.35";
+  setTimeout(() => {
+    tEl.innerHTML = s.title;
+    sEl.innerHTML = s.sub;
+    slot.href = s.href;
+    document.getElementById("bdot-0")?.classList.toggle("active", idxBanner === 0);
+    document.getElementById("bdot-1")?.classList.toggle("active", idxBanner === 1);
+    slot.style.opacity = "1";
+  }, 220);
+}
+setInterval(rotarBannerHadasa, 6000);
