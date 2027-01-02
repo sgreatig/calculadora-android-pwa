@@ -16,6 +16,7 @@ let ultimoAns = "0";
 let ultimoEstadoSD = null; // { frac, paso }
 
 const pantalla = document.getElementById("pantalla-cientifica");
+const exprBasicaEl = document.getElementById("expr-basica");
 
 const previewBasica = document.getElementById("preview-basica");
 function actualizarPreviewBasica() {
@@ -427,6 +428,7 @@ document.querySelectorAll("#tab-cientifica button[data-val]").forEach(btn => {
     const limpio = expresion.trim();
 
     if (val === "C") {
+      if (exprBasicaEl) exprBasicaEl.textContent = "";
       expresion = "";
       esResultado = false;
       ultimoEstadoSD = null;
