@@ -717,3 +717,42 @@ html body.modo-basico #hist-drawer-sci {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* === FORCE ± | % SPLIT CELL IN BASIC MODE & BOTTOM BANNER ALIGNMENT (?v=39) === */
+html body.modo-basico .grid-cientifica > div.pct-abs-cell {
+  display: flex !important;
+  order: 17 !important;
+  grid-column: 1 / 2 !important;
+  grid-row: 5 / 6 !important;
+  width: 48% !important;
+  justify-self: end !important;
+  z-index: 5 !important;
+}
+
+html body.modo-basico .grid-cientifica > div.pct-abs-cell button[data-val="abs("] {
+  display: none !important;
+}
+
+html body.modo-basico .grid-cientifica > div.pct-abs-cell button[data-val="%"] {
+  display: flex !important;
+  width: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html body.modo-basico .grid-cientifica > button.cell-pm {
+  display: flex !important;
+  order: 17 !important;
+  grid-column: 1 / 2 !important;
+  grid-row: 5 / 6 !important;
+  width: 48% !important;
+  justify-self: start !important;
+  z-index: 5 !important;
+}
+
+.hadasa-banner-bottom,
+.hadasa-banner-bottom:visited,
+.hadasa-banner-bottom:hover {
+  text-decoration: none !important;
+  color: #ffffff !important;
+}
