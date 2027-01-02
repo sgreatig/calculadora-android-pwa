@@ -413,33 +413,33 @@ button:active { opacity: 0.75; }
 }
 
 /* Ocultar todo lo científico/avanzado en Modo Básico */
-body.modo-basico nav,
-body.modo-basico .tabs,
-body.modo-basico .si-bar,
-body.modo-basico .sub-bar,
-body.modo-basico #btn-notes,
-body.modo-basico .badge,
-body.modo-basico .polar-cell,
-body.modo-basico .pct-abs-cell,
-body.modo-basico .grid-cientifica button[data-val=","],
-body.modo-basico .grid-cientifica > :nth-child(-n+25):not(.cell-pm):not(.cell-par) {
+html body.modo-basico nav,
+html body.modo-basico .tabs,
+html body.modo-basico .si-bar,
+html body.modo-basico .sub-bar,
+html body.modo-basico #btn-notes,
+html body.modo-basico .badge,
+html body.modo-basico .polar-cell,
+html body.modo-basico .pct-abs-cell,
+html body.modo-basico .grid-cientifica button[data-val=","],
+html body.modo-basico .grid-cientifica > :nth-child(-n+25):not(.cell-pm):not(.cell-par) {
   display: none !important;
 }
 
 /* Mostrar historial desplegable + botón limpiar en Modo Básico */
-body.modo-basico .hist-bar {
+html body.modo-basico .hist-bar {
   display: flex !important;
   margin-bottom: 8px;
 }
 
 /* Mostrar celdas de ± y paréntesis ( ) */
-body.modo-basico .cell-pm,
-body.modo-basico .cell-par {
+html body.modo-basico .cell-pm,
+html body.modo-basico .cell-par {
   display: flex !important;
 }
 
 /* Pantalla básica más amplia */
-body.modo-basico .display-wrapper {
+html body.modo-basico .display-wrapper {
   background: #181825;
   border: 1px solid #313244;
   border-radius: 12px;
@@ -449,7 +449,7 @@ body.modo-basico .display-wrapper {
   justify-content: center;
 }
 
-body.modo-basico #pantalla-cientifica {
+html body.modo-basico #pantalla-cientifica {
   border: none !important;
   background: transparent !important;
   padding: 0 !important;
@@ -458,14 +458,14 @@ body.modo-basico #pantalla-cientifica {
 }
 
 /* Cuadrícula de 4 columnas anchas y botones menos altos (5 filas exactas) */
-body.modo-basico .grid-cientifica {
+html body.modo-basico .grid-cientifica {
   grid-template-columns: repeat(4, 1fr) !important;
   grid-template-rows: repeat(5, minmax(46px, 54px)) !important;
   gap: 8px !important;
   align-content: end;
 }
 
-body.modo-basico .grid-cientifica button {
+html body.modo-basico .grid-cientifica button {
   font-size: 1.15rem !important;
   padding: 0 !important;
   height: 100% !important;
@@ -477,27 +477,27 @@ body.modo-basico .grid-cientifica button {
    Fila 3: 4  | 5  |  6  | -
    Fila 4: 1  | 2  |  3  | +
    Fila 5: ±  | 0  |  .  | =  */
-body.modo-basico button[data-val="C"]   { order: 1; }
-body.modo-basico button[data-val="DEL"] { order: 2; }
-body.modo-basico .cell-par              { order: 3; }
-body.modo-basico button[data-val="÷"]   { order: 4; }
+html body.modo-basico button[data-val="C"]   { order: 1; }
+html body.modo-basico button[data-val="DEL"] { order: 2; }
+html body.modo-basico .cell-par              { order: 3; }
+html body.modo-basico button[data-val="÷"]   { order: 4; }
 
-body.modo-basico button[data-val="7"]   { order: 5; }
-body.modo-basico button[data-val="8"]   { order: 6; }
-body.modo-basico button[data-val="9"]   { order: 7; }
-body.modo-basico button[data-val="×"]   { order: 8; }
+html body.modo-basico button[data-val="7"]   { order: 5; }
+html body.modo-basico button[data-val="8"]   { order: 6; }
+html body.modo-basico button[data-val="9"]   { order: 7; }
+html body.modo-basico button[data-val="×"]   { order: 8; }
 
-body.modo-basico button[data-val="4"]   { order: 9; }
-body.modo-basico button[data-val="5"]   { order: 10; }
-body.modo-basico button[data-val="6"]   { order: 11; }
-body.modo-basico button[data-val="-"]   { order: 12; }
+html body.modo-basico button[data-val="4"]   { order: 9; }
+html body.modo-basico button[data-val="5"]   { order: 10; }
+html body.modo-basico button[data-val="6"]   { order: 11; }
+html body.modo-basico button[data-val="-"]   { order: 12; }
 
-body.modo-basico button[data-val="1"]   { order: 13; }
-body.modo-basico button[data-val="2"]   { order: 14; }
-body.modo-basico button[data-val="3"]   { order: 15; }
-body.modo-basico button[data-val="+"]   { order: 16; }
+html body.modo-basico button[data-val="1"]   { order: 13; }
+html body.modo-basico button[data-val="2"]   { order: 14; }
+html body.modo-basico button[data-val="3"]   { order: 15; }
+html body.modo-basico button[data-val="+"]   { order: 16; }
 
-body.modo-basico .cell-pm               { order: 17; }
-body.modo-basico button[data-val="0"]   { order: 18; }
-body.modo-basico button[data-val="."]   { order: 19; }
-body.modo-basico #btn-igual             { order: 20; }
+html body.modo-basico .cell-pm               { order: 17; }
+html body.modo-basico button[data-val="0"]   { order: 18; }
+html body.modo-basico button[data-val="."]   { order: 19; }
+html body.modo-basico #btn-igual             { order: 20; }
