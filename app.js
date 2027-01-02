@@ -96,6 +96,7 @@ class Frac {
 function decimalAFraccion(x, maxDen = 1000000) {
   if (!Number.isFinite(x)) return null;
   if (Number.isInteger(x)) return new Frac(x, 1);
+  if (Math.abs(x) < 1e-7 || Math.abs(x) > 1e12) return null;
   const signo = x < 0 ? -1 : 1;
   x = Math.abs(x);
   let h1 = 1, h2 = 0, k1 = 0, k2 = 1;
