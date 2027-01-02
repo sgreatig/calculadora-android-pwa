@@ -7,7 +7,7 @@
   <title>Calc Ingeniería & Lógica Digital — HADASA</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="style.css?v=49" />
+  <link rel="stylesheet" href="style.css?v=50" />
 </head>
 <body>
   <div class="app-container">
@@ -33,24 +33,6 @@
         <div class="hist-drawer-top"><span>Toca para cargar:</span><button type="button" class="btn-hist-clear" data-hist="sci">Limpiar</button></div>
         <ul id="hist-list-sci" class="hist-list"></ul>
       </div>
-            <!-- In-house HADASA Brand / Future Sponsor Banner Slot -->
-      <a id="hadasa-ad-slot" class="hadasa-banner-slot" href="https://hadasapps.com" target="_blank" rel="noopener">
-        <svg viewBox="0 0 120 80" width="54" height="36" aria-hidden="true">
-          <rect x="78" y="36" width="22" height="6" rx="3" fill="#60a5fa"/>
-          <path d="M 32 14 L 54 14 A 26 26 0 0 1 54 66 L 32 66 Z" fill="#0b0b12" stroke="#4ade80" stroke-width="6"/>
-          <rect x="29" y="25" width="6" height="30" rx="3" fill="#3b82f6"/>
-          <rect x="14" y="27" width="34" height="6" rx="3" fill="#3b82f6"/>
-          <rect x="14" y="47" width="34" height="6" rx="3" fill="#3b82f6"/>
-          <text x="63" y="47" text-anchor="middle" fill="#ffe135" font-family="sans-serif" font-size="18" font-weight="bold">G</text>
-          <circle cx="10" cy="30" r="6" fill="#ffe135"/>
-          <circle cx="10" cy="50" r="6" fill="#ffe135"/>
-          <circle cx="104" cy="39" r="6" fill="#ffe135"/>
-        </svg>
-        <div class="hadasa-banner-text">
-          <div class="hadasa-banner-title">HADASA <span class="hadasa-tag">STUDIO</span></div>
-          <div class="hadasa-banner-sub">Engineering &amp; Custom Software · hadasapps.com</div>
-        </div>
-      </a>
 
       <div class="display-wrapper">
         <div id="expr-basica" class="expr-basica"></div>
@@ -300,7 +282,43 @@
         <a href="https://hadasapps.com" target="_blank" rel="noopener" style="color:#a6e3a1;">HADASA — Hub for Agile Data &amp; Software Applications</a></p>
       </div>
     </section>
-  </div>
+    <!-- Bottom Rotating Studio & Projects Banner (HADASA Logo Palette) -->
+    <a id="hadasa-ad-slot" class="hadasa-banner-bottom" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:linear-gradient(135deg,#0f111a 0%,#161926 100%);border:2px solid #2563eb;border-radius:12px;padding:7px 11px;margin-top:6px;flex-shrink:0;" href="https://hadasapps.com" target="_blank" rel="noopener">
+      <div id="banner-icon-box" class="banner-icon-box" style="display:flex;align-items:center;flex-shrink:0;">
+        <svg viewBox="0 0 130 90" width="52" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="bGateG" x1="25" y1="10" x2="85" y2="80" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4ade80"/>
+              <stop offset="60%" stop-color="#1B6B4F"/>
+              <stop offset="100%" stop-color="#0d3b2a"/>
+            </linearGradient>
+            <linearGradient id="bBlueG" x1="10" y1="20" x2="115" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#93c5fd"/>
+              <stop offset="50%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+          <rect x="82" y="41" width="26" height="7" rx="3.5" fill="url(#bBlueG)"/>
+          <path d="M 35 14 L 58 14 A 31 31 0 0 1 58 76 L 35 76 Z" fill="#0b0b12" stroke="url(#bGateG)" stroke-width="7"/>
+          <rect x="31" y="27" width="7" height="36" rx="3.5" fill="url(#bBlueG)"/>
+          <rect x="14" y="29" width="38" height="7" rx="3.5" fill="url(#bBlueG)"/>
+          <rect x="14" y="54" width="38" height="7" rx="3.5" fill="url(#bBlueG)"/>
+          <text x="68" y="53" text-anchor="middle" fill="#ffe135" font-family="sans-serif" font-size="22" font-weight="bold">G</text>
+          <circle cx="11" cy="32.5" r="7" fill="#ffe135" stroke="#0b0b12" stroke-width="1.5"/>
+          <circle cx="11" cy="57.5" r="7" fill="#ffe135" stroke="#0b0b12" stroke-width="1.5"/>
+          <circle cx="114" cy="44.5" r="7" fill="#ffe135" stroke="#0b0b12" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="hadasa-banner-text" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+        <div id="banner-slide-title" class="hadasa-banner-title" style="font-weight:900;font-size:0.9rem;letter-spacing:1.2px;background:linear-gradient(90deg,#60a5fa 0%,#4ade80 65%,#ffe135 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">HADASA · ENGINEERING &amp; LOGIC</div>
+        <div id="banner-slide-sub" class="hadasa-banner-sub" style="color:#cbd5e1;font-size:0.68rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong style="color:#60a5fa;">H</strong>ub for <strong style="color:#60a5fa;">A</strong>gile <strong style="color:#4ade80;">D</strong>ata <strong style="color:#4ade80;">&amp;</strong> <strong style="color:#ffe135;">S</strong>oftware <strong style="color:#ffe135;">A</strong>pplications</div>
+      </div>
+      <div class="banner-dots" style="display:flex;flex-direction:column;gap:5px;">
+        <span id="bdot-0" class="bdot active"></span>
+        <span id="bdot-1" class="bdot"></span>
+      </div>
+    </a>
+  </div><!-- /.app-container -->
 
     <!-- Quick Study Formula Sheet Overlay -->
   <div id="notes-overlay" class="notes-overlay hidden">
@@ -333,7 +351,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=49"></script>
-  <script src="i18n.js?v=49"></script>
+  <script src="app.js?v=50"></script>
+  <script src="i18n.js?v=50"></script>
 </body>
 </html>
