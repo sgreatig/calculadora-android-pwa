@@ -348,8 +348,13 @@ function evaluarCientifica(exprRaw) {
     const tieneFraccion = exprRaw.includes("⌟");
     const resFrac = evaluarFraccionExacta(exprRaw);
     if (resFrac && (tieneFraccion || resFrac.den > 1)) {
-      ultimoEstadoSD = { frac: resFrac, paso: 0 };
-      return resFrac.toString();
+      if (tieneFraccion) {
+        ultimoEstadoSD = { frac: resFrac, paso: 0 };
+        return resFrac.toString();
+      } else {
+        ultimoEstadoSD = { frac: resFrac, paso: 2 };
+        return resFrac.toDecimal();
+      }
     }
 
     // 2. Evaluación científica general

@@ -427,10 +427,10 @@ body.modo-basico .grid-cientifica > :nth-child(-n+25):not(:has([data-val="%"])):
 }
 
 /* Celda 5: mostrar solo % */
-body.modo-basico .grid-cientifica > :nth-child(5) {
+body.modo-basico .pct-abs-cell {
   display: flex !important;
 }
-body.modo-basico .grid-cientifica > :nth-child(5) button[data-val="abs("] {
+body.modo-basico .pct-abs-cell button[data-val="abs("] {
   display: none !important;
 }
 
@@ -507,4 +507,4 @@ body.modo-basico .grid-cientifica > :nth-child(23) { order: 17; }
 body.modo-basico button[data-val="0"]   { order: 18; }
 body.modo-basico button[data-val="."]   { order: 19; }
 body.modo-basico button[data-val="="]   { order: 20; }
-body.modo-basico .grid-cientifica > :nth-child(5)  { display: none !important; }
+body.modo-basico .pct-abs-cell  { display: none !important; }
