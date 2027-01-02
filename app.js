@@ -910,7 +910,7 @@ function refrescarHistorialUI(tipo) {
         document.getElementById("base-val2").value = p.v2;
         calcularBases(true);
       }
-      drawer.classList.add("hidden");
+      
       refrescarHistorialUI(tipo);
     });
     lista.appendChild(li);
