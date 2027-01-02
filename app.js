@@ -964,7 +964,18 @@ botonesIgualTodos.forEach((btnEq) => {
     timerHold = setTimeout(() => {
       bloqueoClick = true;
       const entrandoABasico = !document.body.classList.contains("modo-basico");
+      if (!window._snapPantalla) {
+        window._snapPantalla = {
+          sci: { exp: "", val: "", esRes: false, sd: null },
+          basic: { exp: "", val: "", esRes: false, sd: null }
+        };
+      }
       if (entrandoABasico) {
+        window._snapPantalla.sci = { exp: expresion, val: pantalla ? pantalla.value : "", esRes: esResultado, sd: ultimoEstadoSD };
+        const b = window._snapPantalla.basic;
+        expresion = b.exp; esResultado = b.esRes; ultimoEstadoSD = b.sd;
+        if (pantalla) pantalla.value = b.val;
+        if (exprBasicaEl) exprBasicaEl.textContent = "";
         const tabActiva = document.querySelector(".tab-btn.active");
         if (tabActiva && tabActiva.dataset.tab) {
           ultimaTabAntesDeBasico = tabActiva.dataset.tab;
@@ -972,6 +983,11 @@ botonesIgualTodos.forEach((btnEq) => {
         document.body.classList.add("modo-basico");
         document.querySelector('[data-tab="tab-cientifica"]')?.click();
       } else {
+        window._snapPantalla.basic = { exp: expresion, val: pantalla ? pantalla.value : "", esRes: esResultado, sd: ultimoEstadoSD };
+        const s = window._snapPantalla.sci;
+        expresion = s.exp; esResultado = s.esRes; ultimoEstadoSD = s.sd;
+        if (pantalla) pantalla.value = s.val;
+        if (exprBasicaEl) exprBasicaEl.textContent = "";
         document.body.classList.remove("modo-basico");
         document.querySelector(`[data-tab="${ultimaTabAntesDeBasico}"]`)?.click();
       }
