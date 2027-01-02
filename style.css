@@ -768,3 +768,13 @@ html body.modo-basico .grid-cientifica > button.cell-pm {
   overflow-y: auto;
   min-height: 90px;
 }
+
+/* Allow smooth scrolling inside Bases & Guide tabs on shorter desktop viewports (?v=51) */
+#tab-bases.active,
+#tab-guia.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 6px;
+}
